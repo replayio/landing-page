@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import markdownAgentTokens from './lib/markdown-agent-tokens.json'
 import { resolveBlogRedirect } from './lib/blog-redirect'
+import { PRIVATE_PAGE_PATHS } from './lib/private-pages'
 
 const MARKDOWN_TOKEN_BY_PATH = markdownAgentTokens as Record<string, number>
 
@@ -170,10 +171,12 @@ export function proxy(request: NextRequest) {
   // Built from request.url rather than nextUrl.clone(): NextURL re-applies the framework's own
   // trailing-slash normalisation on write, which puts the slash straight back and redirects the
   // page to itself.
-  // /openai is linked by hand as /OpenAI; routes are case-sensitive, so fold it here.
-  if (pathname !== '/openai' && pathname.toLowerCase() === '/openai') {
+  // Private pitch pages get linked by hand as /OpenAI and the like; routes are case-sensitive,
+  // so fold the case here.
+  const lower = pathname.toLowerCase()
+  if (pathname !== lower && PRIVATE_PAGE_PATHS.includes(lower)) {
     const target = new URL(request.url)
-    target.pathname = '/openai'
+    target.pathname = lower
     return NextResponse.redirect(target, 308)
   }
 
