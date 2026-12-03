@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:06.290 --> 00:00:11.007
+Click "Checklists"
+
+00:00:11.007 --> 00:00:14.235
+Click "AMAlex MorganWorkspace owner"
+
+00:00:14.235 --> 00:00:19.138
+Click "Create a workspace"
+
+00:00:19.138 --> 00:00:31.503
+Type the new user's name into the 'Your name' field of the signup dialog
+
+00:00:31.503 --> 00:00:36.803
+Type the new workspace's name into the 'Workspace name' field
+
+00:00:36.803 --> 00:00:41.564
+Type the new user's email address into the 'Email address' field
+
+00:00:41.564 --> 00:00:46.578
+Type a password of at least 10 characters into the 'Password' field, satisfying the form's stated 'Use at least 10 characters.' requirement
+
+00:00:46.578 --> 00:00:55.184
+Submit the completed signup form with the 'Create workspace' button (this final step carries no checks: the submit control has never been performed, so the r…
