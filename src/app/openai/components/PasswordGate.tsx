@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation'
 import { Lock } from 'lucide-react'
 import { unlock, type UnlockState } from '../actions'
 
-export function PasswordGate({ configured }: { configured: boolean }) {
+export function PasswordGate() {
   const router = useRouter()
   const [state, action, pending] = useActionState<UnlockState, FormData>(unlock, {})
 
@@ -39,11 +39,6 @@ export function PasswordGate({ configured }: { configured: boolean }) {
           required
           className="mt-2 block w-full rounded-lg border border-gray-300 px-3 py-2.5 text-gray-900 shadow-sm focus:border-accent focus:ring-accent"
         />
-        {!configured && (
-          <p role="alert" className="mt-2 text-sm text-amber-700">
-            No password is configured. Set OPENAI_PAGE_PASSWORD in the environment.
-          </p>
-        )}
         {state?.error && (
           <p role="alert" className="mt-2 text-sm text-red-600">
             {state.error}
