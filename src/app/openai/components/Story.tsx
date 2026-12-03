@@ -9,6 +9,7 @@ import {
   SHOWCASE_BUG_TOTAL,
   showcaseApps,
   showcaseCards,
+  showcaseGroupSummaries,
   showcaseGroups,
   type ShowcaseApp
 } from '../showcase'
@@ -212,12 +213,15 @@ export function Story() {
           </div>
           {showcaseGroups.map((group) => (
             <div key={group} className="mt-12">
-              <h3 className="mb-5 text-xl font-bold text-gray-900">
+              <h3 className="text-xl font-bold text-gray-900">
                 {GROUP_TITLES[group]}
                 <span className="ml-2 text-base font-medium text-gray-500">
                   {showcaseCards.filter((c) => c.category === group).length}
                 </span>
               </h3>
+              <p className="mb-6 mt-3 max-w-3xl leading-relaxed text-gray-700">
+                {showcaseGroupSummaries[group]}
+              </p>
               <OpenAIBugCards bugs={showcaseCards.filter((c) => c.category === group)} />
             </div>
           ))}

@@ -114,6 +114,16 @@ export const SHOWCASE_BUG_TOTAL = showcaseApps.reduce((n, a) => n + a.bugs, 0)
 
 export const showcaseGroups = ['Functional failure', 'Performance', 'UI polish'] as const
 
+/** What sets each group apart, drawn from the sixteen reports below. */
+export const showcaseGroupSummaries: Record<(typeof showcaseGroups)[number], string> = {
+  'Functional failure':
+    'Every one of these screens rendered and looked finished. Four controls had no handler at all: Post, two search boxes and Next month accepted input and did nothing, with no React update and no request. The rest did the wrong thing: a settings panel intercepted clicks meant for the floor plan, undo stepped back one keystroke, a project switch never reached the URL, and a review timed out after 20 seconds. Each report points at the element and the source, so none of them depend on reproducing the click.',
+  Performance:
+    'Nothing here is visible on screen. Replay counted React renders and network bytes: 24 remounts of a chart component in 2.2 seconds and 81 bar remounts in 434 ms, both traced to keys that change on every update, and 756 KB of three.js shipped to a 2D view that never calls it. The reports name the key expression and the static import that cause the work.',
+  'UI polish':
+    'These are geometry problems measured in the frame: a 49 px shift when a banner appears, a preview that shrinks 27 px after it renders, a banner over the “6.00 m” label, a field hidden below 850 px and a drawer open on first load. Three of the five appear only at 375 × 812, and none of them write a console error, so only the recording shows them.'
+}
+
 export const showcaseCards: BugCardData[] = [
   {
     id: 'bug-mx3i2j06-0eo4',
