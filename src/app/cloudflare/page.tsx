@@ -13,7 +13,7 @@ export const viewport = privatePageViewport
 export default function Page() {
   return (
     <PrivatePage slug="cloudflare">
-      <ComingSoon company="Cloudflare" />
+      <ComingSoon />
     </PrivatePage>
   )
 }

@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:05.784 --> 00:00:20.784
+Start from the verified reach start
+
+00:00:31.567 --> 00:00:36.997
+Wait for the automated page check to finish measuring the loaded bundled sample page in its preview
+
+00:00:36.997 --> 00:00:41.123
+Verify the outcome of: Confirm the Accessibility review panel is showing its Findings view — the tab already active once the workspace settles — for the load…
+
+00:00:41.123 --> 00:00:41.356
+Expand the confirmed finding shown under 'Confirmed issues' in the Findings list (for example the 'Page needs a language' html-has-lang finding) to reveal it…

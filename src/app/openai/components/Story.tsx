@@ -4,7 +4,20 @@ import { Container } from '~/components/Container'
 import { Window } from './Window'
 import { OpenAIBugCards } from './OpenAIBugCards'
 import { Replay } from './Replay'
-import { LINKS, findingCards, showcaseApps, showcaseCards, type ShowcaseApp } from '../data'
+import { LINKS, findingCards } from '../data'
+import {
+  SHOWCASE_BUG_TOTAL,
+  showcaseApps,
+  showcaseCards,
+  showcaseGroups,
+  type ShowcaseApp
+} from '../showcase'
+
+const GROUP_TITLES: Record<(typeof showcaseGroups)[number], string> = {
+  'Functional failure': 'Functional failures',
+  Performance: 'Performance',
+  'UI polish': 'UI polish'
+}
 
 const Eyebrow = ({ children }: { children: React.ReactNode }) => (
   <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">{children}</p>
@@ -61,24 +74,26 @@ function PartHeader({
 function ShowcaseCard({ app }: { app: ShowcaseApp }) {
   return (
     <article className="flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white">
-      {app.shot ? (
-        <Image
-          src={app.shot}
-          alt={`${app.name} on OpenAI's showcase`}
-          width={2880}
-          height={1800}
-          className="block aspect-[16/10] h-auto w-full border-b border-gray-200 object-cover object-top"
-        />
-      ) : (
-        <div className="aspect-[16/10] w-full border-b border-dashed border-gray-300 bg-[#f7f7f8]" />
-      )}
+      <Image
+        src={app.shot}
+        alt={`${app.name} on OpenAI's showcase`}
+        width={2880}
+        height={1800}
+        className="block aspect-[16/10] h-auto w-full border-b border-gray-200 object-cover object-top"
+      />
       <div className="flex flex-1 flex-col p-5">
-        <h3 className="text-lg font-bold text-gray-900">{app.name}</h3>
+        <div className="flex items-start justify-between gap-3">
+          <h3 className="text-lg font-bold text-gray-900">{app.name}</h3>
+          <span className="flex-none rounded-full border border-accent/20 bg-accent/5 px-2 py-0.5 text-xs font-semibold text-accent">
+            {app.bugs} bugs
+          </span>
+        </div>
         <p className="mt-1 text-sm leading-relaxed text-gray-700">{app.blurb}</p>
         <p className="mt-3 text-xs text-gray-500">{app.credit}</p>
         <p className="mt-auto flex flex-wrap gap-x-4 pt-4 text-sm">
           <Ext href={app.live}>Open the app</Ext>
           <Ext href={app.showcase}>Showcase entry</Ext>
+          <Ext href={app.project}>QA results</Ext>
         </p>
       </div>
     </article>
@@ -164,19 +179,15 @@ export function Story() {
             <Eyebrow>The apps</Eyebrow>
             <H2>What we tested.</H2>
             <p className="mt-5 leading-relaxed text-gray-700">
-              Four of the nine, with their live URLs. Each is a working demo OpenAI publishes as an
-              example of what Codex and Sites can build.
+              All nine, with their live URLs and the Replay QA results for each. Every one is a
+              working demo OpenAI publishes as an example of what Codex and Sites can build.
             </p>
           </div>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {showcaseApps.map((app) => (
               <ShowcaseCard key={app.name} app={app} />
             ))}
           </div>
-          <p className="mt-6 rounded-xl border border-dashed border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-            Five more apps from the same run still need their names, screenshots and project links
-            added here.
-          </p>
         </Container>
       </section>
 
@@ -185,7 +196,9 @@ export function Story() {
           <div className="max-w-3xl">
             <div>
               <Eyebrow>What Replay QA found</Eyebrow>
-              <H2>181 issues across nine apps, each with its evidence attached.</H2>
+              <H2>
+                {SHOWCASE_BUG_TOTAL} issues across nine apps, each with its evidence attached.
+              </H2>
               <p className="mt-5 leading-relaxed text-gray-700">
                 Every report carries the recording of the journey, the frame where the behavior
                 appeared, the DOM state and hit test at that frame, the network requests with their
@@ -193,18 +206,23 @@ export function Story() {
                 check the claim.
               </p>
               <p className="mt-4 leading-relaxed text-gray-700">
-                The four below are representative. Click one for the summary; the full set lives in
-                the Replay QA projects for each app.
+                Sixteen of them are below, grouped the way the QA team reported them. Click one for
+                the summary, the recording and the report. The full set lives in the Replay QA
+                project for each app.
               </p>
             </div>
           </div>
-          <div className="mt-10">
-            <OpenAIBugCards bugs={showcaseCards} />
-          </div>
-          <p className="mt-8 rounded-xl border border-dashed border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-            Recordings and bug-report links for these findings are still to be pulled from the
-            showcase Replay QA projects.
-          </p>
+          {showcaseGroups.map((group) => (
+            <div key={group} className="mt-12">
+              <h3 className="mb-5 text-xl font-bold text-gray-900">
+                {GROUP_TITLES[group]}
+                <span className="ml-2 text-base font-medium text-gray-500">
+                  {showcaseCards.filter((c) => c.category === group).length}
+                </span>
+              </h3>
+              <OpenAIBugCards bugs={showcaseCards.filter((c) => c.category === group)} />
+            </div>
+          ))}
         </Container>
       </section>
 
