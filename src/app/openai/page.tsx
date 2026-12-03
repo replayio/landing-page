@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { cookies } from 'next/headers'
 import { Header } from '~/components/layout/header'
 import { Footer } from '~/components/Footer'
-import { OPENAI_COOKIE, isConfigured, isValidToken } from './auth'
+import { OPENAI_COOKIE, isValidToken } from './auth'
 import { PasswordGate } from './components/PasswordGate'
 import { Story } from './components/Story'
 import './openai.css'
@@ -26,7 +26,7 @@ export default async function OpenAIPage() {
   return (
     <>
       <Header />
-      {unlocked ? <Story /> : <PasswordGate configured={isConfigured()} />}
+      {unlocked ? <Story /> : <PasswordGate />}
       <Footer />
     </>
   )
