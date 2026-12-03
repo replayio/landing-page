@@ -79,14 +79,6 @@
   white-space: nowrap;
 }
 
-.oa-prose a {
-  color: #f02d5e;
-  font-weight: 500;
-}
-.oa-prose a:hover {
-  opacity: 0.8;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .oa-fade {
     animation: none !important;

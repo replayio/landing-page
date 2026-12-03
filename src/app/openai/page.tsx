@@ -11,7 +11,7 @@ import './openai.css'
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: 'Replay QA for Codex',
+  title: 'Replay QA gives Codex eyes on the runtime',
   description: 'The recording behind every preview check. Prepared for OpenAI.',
   robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } }
 }

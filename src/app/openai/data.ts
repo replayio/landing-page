@@ -16,6 +16,12 @@ export type Recording = {
 
 export type Finding = {
   id: string
+  /** The bug report's own title, category and dates on qa.replay.io. */
+  title: string
+  category: string
+  discovered: string
+  actual: string
+  expected: string
   app: App
   workflow: string
   /** The bug report's severity on qa.replay.io */
@@ -63,6 +69,14 @@ export const LINKS = {
 export const findings: Finding[] = [
   {
     id: 'mobile-checklist',
+    title:
+      'Sidebar nav panel clips its last items behind a redundant inner scrollbar while the page already scrolls',
+    category: 'Visual glitch',
+    discovered: '2026-12-01',
+    actual:
+      'The nav panel renders at a fixed 389px height with overflow-y:auto while its content needs 436px, so 47px of nav content is hidden behind an inner vertical scrollbar and the last visible item ("Checklists") is cut off mid-row. At the same time the document already scrolls vertically (scrollHeight 1086px > clientHeight 812px), so the user faces two vertical scroll regions \u2014 the page\'s scrollbar and the panel\'s redundant inner one \u2014 for content that could simply flow into the page.',
+    expected:
+      "The nav links (WORKSPACE and TRAINING TOOLS sections) should be fully readable: either the panel shows all its items, or the page's own scrollbar is the single scroll affordance and the panel's content flows into it \u2014 not both at once, with the panel's inner scrollbar hiding the last ~47px of links behind a second scroll region.",
     app: 'Level Up',
     workflow: 'Mobile checklist',
     severity: 'low',
@@ -83,6 +97,14 @@ export const findings: Finding[] = [
   },
   {
     id: 'workspace-signup',
+    title:
+      'Signup POST /api/workspace takes 3115ms, leaving the Create-workspace dialog stuck on a disabled "Saving\u2026" button',
+    category: 'Network & performance',
+    discovered: '2026-12-01',
+    actual:
+      'After the user clicks "Create workspace", the POST to /api/workspace is issued at 48433ms with body {"action":"signup",...} and only returns at 51551ms \u2014 the pass measured 3115ms against the 2000ms threshold, and it is the recording\'s only slow request. For that entire interval the dialog\'s submit button is disabled and labelled "Saving\u2026"; only after the response does the dialog close and the workspace overview render.',
+    expected:
+      'Submitting the completed signup form should create the workspace and move the user into it promptly \u2014 the POST /api/workspace signup call should respond well under the 2000ms threshold so the dialog does not hold the user on a disabled "Saving\u2026" state.',
     app: 'Level Up',
     workflow: 'Workspace signup',
     severity: 'medium',
@@ -102,6 +124,14 @@ export const findings: Finding[] = [
   },
   {
     id: 'navigation',
+    title:
+      'Account dropdown (div.dropdown, position:absolute, z-index:12) paints over and intercepts clicks on the sidebar\'s "Knowledge base" nav button',
+    category: 'Visual glitch',
+    discovered: '2026-11-30',
+    actual:
+      'The dropdown div.dropdown (position: absolute, z-index: 12, background rgb(255,255,255)) covers the lower 19px of the 41px-tall button.navitem "Knowledge base" (rect x16,y435 209\u00d741 vs dropdown rect x16,y457 224\u00d7184; overlap 209\u00d719px, centroid 121,466). document.elementFromPoint at that centroid returns the dropdown\'s <b> ("Demo workspace") \u2014 a descendant of the dropdown \u2014 not the button, so pointer clicks in that region are intercepted by the overlay while it is open.',
+    expected:
+      'The sidebar nav buttons (e.g. "Knowledge base") should remain clickable wherever they are visible. A dropdown that does not fully clear in-flow nav content must not paint over and intercept clicks on the control beneath it; here the dropdown should either open without overlapping the nav item\'s clickable area, or the nav item should stay on top at the overlap.',
     app: 'Level Up',
     workflow: 'Navigation',
     severity: 'medium',
@@ -121,6 +151,14 @@ export const findings: Finding[] = [
   },
   {
     id: 'contrast',
+    title:
+      'Section-number text in the "Review handbook sections" dialog fails WCAG AA: number "1" renders at 4.28:1 (rgb(89,115,91) on the selected item\'s rgb(227,235,224) fill)',
+    category: 'Accessibility',
+    discovered: '2026-11-30',
+    actual:
+      'The number "1" in the selected section list item renders at 4.28:1 \u2014 foreground rgb(89,115,91) over the button\'s rgb(227,235,224) background \u2014 which is below the 4.5:1 AA minimum for 13px text; the sibling numbers "2" and "3" measure the same 4.28:1.',
+    expected:
+      'The section numbers ("1", "2", "3") in the dialog\'s section list should be readable against the background actually painted beneath them \u2014 for 13px text WCAG AA (1.4.3) requires a contrast ratio of at least 4.5:1.',
     app: 'Level Up',
     workflow: 'Handbook contrast',
     severity: 'low',
@@ -131,10 +169,23 @@ export const findings: Finding[] = [
     measure: '4.28:1, AA needs 4.5:1',
     journey: 'Create, edit and print a business handbook',
     report: `${LU}/bugs/bug-mx3va7ge-5ak9`,
-    recordingAsset: { slug: 'levelup-contrast' }
+    recordingAsset: {
+      slug: 'levelup-contrast',
+      window: [30000, 125000],
+      frame: '/openai/frames/contrast-60.webp',
+      frameAlt: 'The Level Up Review handbook sections dialog with the selected section number'
+    }
   },
   {
     id: 'video-detail',
+    title:
+      'Video gallery record detail opens via state only \u2014 URL hash and history never change, so the opened video has no shareable or restorable route',
+    category: 'User experience',
+    discovered: '2026-11-30',
+    actual:
+      'The record detail dialog opens and renders correctly, but location.hash remains #video-gallery and history.length remains 2 \u2014 identical to before the click. The selected video exists only in React state: no URL identifies it, the selection is lost on reload, and Back/Forward never return to or from the detail view.',
+    expected:
+      'Opening a specific record from a record collection should give that record its own distinct, addressable URL \u2014 e.g. pushing a route like /#video-gallery/setup-the-espresso-station or a query parameter identifying the item onto history \u2014 so the detail can be linked, bookmarked, reopened in a new tab, restored on reload, and reached with Back/Forward.',
     app: 'Level Up',
     workflow: 'Video detail',
     severity: 'medium',
@@ -145,17 +196,30 @@ export const findings: Finding[] = [
     measure: 'location.hash unchanged, history.length 2',
     journey: 'Find and watch a knowledge-base video',
     report: `${LU}/bugs/bug-mx3srwg5-j24e`,
-    recordingAsset: { slug: 'levelup-video-url', window: [16000, 21400] }
+    recordingAsset: {
+      slug: 'levelup-video-url',
+      window: [16000, 21400],
+      frame: '/openai/frames/video-21.webp',
+      frameAlt: 'The Level Up video gallery with a video opened'
+    }
   },
   {
     id: 'duplicate-booking',
+    title:
+      'Duplicate-event error banner in event editor dialog inserts above rendered content, pushing the event lines section down 48px',
+    category: 'Layout shift',
+    discovered: '2026-11-30',
+    actual:
+      'While the user is filling the New event dialog, the keystrokes "m-a-r-k-e-t" of the client-field type run (t=61835\u201361868ms) complete the duplicate name/date/client match. React inserts a 558\u00d748px static in-flow div.error between the form\'s DIV.cols field row and the already-rendered div.event-line-head with no space reserved for it, pushing the head from y=323 down to y=371 and displacing all lower form content by 48px; the centered dialog grows 551\u2192615px as it re-centers. No network request, console error or exception accompanies the insertion (C23, C24) \u2014 it is a pure synchronous React state update caused by the banner being conditionally rendered with no reserved space.',
+    expected:
+      "When the duplicate-event validation message appears, already-rendered form content must not be displaced: the banner's space should be reserved (min-height/placeholder) or the banner rendered out of flow, so div.event-line-head, the lines list, the cost panel and the form footer keep their positions.",
     app: 'Stemwork',
     workflow: 'Duplicate booking',
     severity: 'medium',
     status: 'open',
     codex: 'Save was disabled and only one booking survived a two-tab race.',
     recording:
-      'As the florist typed the matching client name, React inserted a 48 px warning above Arrangement with no reserved space. The form moved under their hands with no console error.',
+      'As the florist typed the matching client name, React inserted a 48 px warning above Arrangement with no reserved space. The form moved while the florist was still typing, with no console error.',
     measure: 'Form shifted 48 px while typing',
     journey: 'Prevent accidental duplicate event bookings',
     report: `${SW}/bugs/bug-mx3rh4wi-41yu`,
@@ -169,6 +233,14 @@ export const findings: Finding[] = [
   },
   {
     id: 'add-stem',
+    title:
+      '"Demo studio" dropdown panel (div.dropdown, z-index 5) paints over and intercepts the "New stem" button on the Stem library page',
+    category: 'Visual glitch',
+    discovered: '2026-11-30',
+    actual:
+      'The open dropdown (div.dropdown, position: absolute, z-index 5) paints its opaque panel over the "New stem" button: their rects overlap over the button\'s entire 127\u00d742px area, and document.elementFromPoint at the overlap centroid (1161,173) returns the dropdown\'s "Open a studio" item (a dropdown descendant), not the button \u2014 confirming the overlay is on top and intercepts pointer events. The button is fully visible before the menu opens (frame at 17000ms) and completely hidden underneath the panel once it opens (frame at 18116ms).',
+    expected:
+      'Opening the "Demo studio" menu should not hide the page\'s primary "New stem" action: the button should remain visible, or the dropdown should be positioned/stacked so it does not paint over and intercept clicks meant for it.',
     app: 'Stemwork',
     workflow: 'Add a stem',
     severity: 'medium',
@@ -188,6 +260,14 @@ export const findings: Finding[] = [
   },
   {
     id: 'first-load',
+    title:
+      'Stemwork ships the entire app \u2014 React runtime plus all three tab views and dialogs \u2014 as one eager 251KB script (index-C5_S2GI6.js) with no code-splitting boundary',
+    category: 'Network & performance',
+    discovered: '2026-11-30',
+    actual:
+      "One 251KB-decoded script (76KB br-compressed on the wire, request at 233ms, response-body at 288ms) is the page's only script and is loaded eagerly at initial load. It statically contains every view of the app: the React runtime (bundle lines ~1-12,900), 20 icon components created via Hl() (lines ~13,135-13,397), and the app components for Overview, Recipe book, Stem library and the Studio settings dialog, ending at the root render call at line 15,303. No dynamic import() or React.lazy() exists in the bundle, so nothing is deferred.",
+    expected:
+      'The entry bundle should ship only the code the first paint needs (the Overview view plus the framework runtime), with the other views \u2014 Recipe book, Stem library, and the Studio settings dialog \u2014 split into their own lazily-fetched chunks via React.lazy()/dynamic import() so their bytes are only downloaded when the user opens them.',
     app: 'Stemwork',
     workflow: 'First load',
     severity: 'low',
@@ -301,3 +381,44 @@ export const codexChecks = {
     'PR #7: two demo tabs racing to save the same event produced one worksheet. A private studio rejected the duplicate without changing the stored document or its revision.'
   ]
 }
+
+import type { BugCardData } from './components/OpenAIBugCards'
+
+const SHOWCASE_SHOT: Record<string, string> = Object.fromEntries(
+  showcaseApps.filter((a) => a.shot).map((a) => [a.name, a.shot as string])
+)
+
+/** The Part 2 findings as bug cards, in the format /bugs uses. */
+export const findingCards: BugCardData[] = findings.map((f) => ({
+  id: f.id,
+  title: f.title,
+  severity: f.severity,
+  category: f.category,
+  why: f.recording,
+  project: `${f.app} · ${f.workflow}`,
+  discovered: f.discovered,
+  thumbnail:
+    f.recordingAsset?.frame ??
+    (f.app === 'Stemwork'
+      ? '/openai/apps/stemwork-overview.webp'
+      : '/openai/apps/levelup-overview.webp'),
+  thumbnailAlt: f.recordingAsset?.frameAlt ?? `${f.app} overview`,
+  recording: f.recordingAsset,
+  codex: f.codex,
+  finding: f.recording,
+  actual: f.actual,
+  expected: f.expected,
+  report: f.report
+}))
+
+/** The showcase findings as bug cards. Severity, recordings and report links arrive with the projects. */
+export const showcaseCards: BugCardData[] = showcaseFindings.map((f, i) => ({
+  id: `showcase-${i}`,
+  title: f.title,
+  category: f.kind,
+  why: f.evidence,
+  project: f.app,
+  thumbnail: SHOWCASE_SHOT[f.app],
+  thumbnailAlt: `${f.app} on OpenAI's showcase`,
+  finding: f.evidence
+}))
