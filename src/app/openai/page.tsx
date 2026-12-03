@@ -1,33 +1,20 @@
-import type { Metadata, Viewport } from 'next'
-import { cookies } from 'next/headers'
-import { Header } from '~/components/layout/header'
-import { Footer } from '~/components/Footer'
-import { OPENAI_COOKIE, isValidToken } from './auth'
-import { PasswordGate } from './components/PasswordGate'
+import {
+  PrivatePage,
+  privatePageMetadata,
+  privatePageViewport
+} from '~/components/private/PrivatePage'
 import { Story } from './components/Story'
 import './openai.css'
 
-// Private pitch page: never indexed, never cached, no markdown twin or sitemap entry.
+// Private pitch page for OpenAI: password in OPENAI_PAGE_PASSWORD, never indexed, no sitemap entry.
 export const dynamic = 'force-dynamic'
+export const metadata = privatePageMetadata('openai', 'Replay QA gives Codex eyes on the runtime')
+export const viewport = privatePageViewport
 
-export const metadata: Metadata = {
-  title: 'Replay QA gives Codex eyes on the runtime',
-  description: 'The recording behind every preview check. Prepared for OpenAI.',
-  robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } }
-}
-
-export const viewport: Viewport = {
-  themeColor: '#FFF'
-}
-
-export default async function OpenAIPage() {
-  const jar = await cookies()
-  const unlocked = isValidToken(jar.get(OPENAI_COOKIE)?.value)
+export default function OpenAIPage() {
   return (
-    <>
-      <Header />
-      {unlocked ? <Story /> : <PasswordGate />}
-      <Footer />
-    </>
+    <PrivatePage slug="openai">
+      <Story />
+    </PrivatePage>
   )
 }
