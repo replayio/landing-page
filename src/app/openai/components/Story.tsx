@@ -456,76 +456,44 @@ export function Story() {
         <Container className="py-20 lg:py-24">
           <div className="max-w-2xl">
             <Eyebrow>Codex with Replay QA in the loop</Eyebrow>
-            <H2>How Codex builds better apps with the recording behind each check.</H2>
+            <H2>Codex builds the app. Replay QA shows it the app it built.</H2>
             <p className="mt-5 leading-relaxed text-gray-700">
-              Codex could reproduce every finding above once it knew what to inspect. Its original
-              checks focused on outcomes. Replay QA gives it the execution those outcomes came from,
-              and a journey it can rerun after the fix.
+              Codex tests what it meant to build. Replay QA tests what a user can reach, and brings
+              back the runtime evidence Codex needs to fix what it finds. Every example on this page
+              is that loop running on a real app.
             </p>
           </div>
-          <div className="mt-12 grid gap-14 lg:grid-cols-2 lg:gap-20">
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-wider text-gray-500">
-                What to build
-              </p>
-              <ol className="mt-6 space-y-6">
-                {[
-                  [
-                    'Attach the recording to the commit',
-                    'Each Replay recording and its findings attach to the exact preview commit the pull request produced.'
-                  ],
-                  [
-                    'Open the evidence from a finding',
-                    'From a finding, Codex opens the relevant frame, DOM state and network timing instead of reproducing from a description.'
-                  ],
-                  [
-                    'Rerun the journey on the fix',
-                    'Codex reruns the original journey on the fix commit, so a reviewer sees the patch next to evidence that the behavior changed.'
-                  ]
-                ].map(([title, body], i) => (
-                  <li key={title} className="flex gap-4">
-                    <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-gray-900 text-sm font-semibold text-white">
-                      {i + 1}
-                    </span>
-                    <div>
-                      <p className="font-semibold text-gray-900">{title}</p>
-                      <p className="mt-1 text-sm leading-relaxed text-gray-700">{body}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </div>
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-wider text-gray-500">
-                How to judge the pilot
-              </p>
-              <p className="mt-6 leading-relaxed text-gray-700">
-                Give fresh Codex sessions the same preview commit, task, and time and compute
-                budget. Engineers judge unique, in-scope findings blind to their source and test the
-                proposed fixes.
-              </p>
-              <div className="mt-6 grid gap-3">
-                {[
-                  ['A', 'Codex alone'],
-                  ['B', 'Codex with Replay’s checklist'],
-                  ['C', 'Codex with the checklist plus recordings']
-                ].map(([k, v]) => (
-                  <div
-                    key={k}
-                    className="flex items-center gap-4 rounded-xl border border-gray-200 bg-[#f7f7f8] px-4 py-3"
-                  >
-                    <span className="font-mono text-sm font-semibold text-accent">{k}</span>
-                    <span className="text-sm font-medium text-gray-900">{v}</span>
-                  </div>
-                ))}
+          <div className="mt-12 grid gap-6 lg:grid-cols-2">
+            {[
+              [
+                'Coverage Codex cannot plan for',
+                'Replay QA mapped 69 journeys in Level Up before it ran one. Codex’s checks covered the routes it built. The missing PDF upload sat on a route Codex never planned for, and rerunning Codex’s own tests would never have reached it.'
+              ],
+              [
+                'Bugs inside passing outcomes',
+                'Codex asserts outcomes. Replay QA records the execution that produced them. Four visual bugs and a 3.1-second signup sat inside outcomes that passed. On the showcase apps, dead buttons, a 20-second timeout and a 756 KB payload sat behind pages that loaded fine.'
+              ],
+              [
+                'Evidence Codex can act on',
+                'Each report names the element, the frame, the hit test, the request timing and the source that produced it. Codex restored the upload control in a two-file, +15 −5 patch because the report told it exactly which condition gated the control.'
+              ],
+              [
+                'Fixes that are verified, not assumed',
+                'Replay reran the original journey on the fix commit and marked it passed, so a reviewer sees the patch beside proof the behavior changed. Seven of the 18 reports on the two builds are already marked fixed this way.'
+              ]
+            ].map(([title, body]) => (
+              <div key={title} className="rounded-2xl border border-gray-200 bg-white p-6 sm:p-8">
+                <h3 className="text-lg font-bold text-gray-900">{title}</h3>
+                <p className="mt-3 leading-relaxed text-gray-700">{body}</p>
               </div>
-              <p className="mt-6 text-sm leading-relaxed text-gray-600">
-                Expand if more genuine defects reach verified fixes per PR at comparable cost and
-                review time. The two builds above are case studies, not a measured detection rate. A
-                pilot would produce that number.
-              </p>
-            </div>
+            ))}
           </div>
+          <p className="mt-10 max-w-2xl leading-relaxed text-gray-700">
+            None of this changed how Codex works. Replay QA listened for each pull request’s preview
+            on GitHub, ran its journeys against that commit, and filed what it found where Codex
+            could read it. With Replay QA inside Codex’s own testing step, every pull request Codex
+            opens would carry that evidence from the start.
+          </p>
         </Container>
       </section>
 
@@ -533,7 +501,7 @@ export function Story() {
       <section className="border-t border-gray-100 bg-[#FCFCFC]">
         <Container className="py-20 text-center lg:py-24">
           <h2 className="text-balance text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
-            Let’s run the pilot on your pull requests.
+            Let’s put Replay QA on Codex’s pull requests.
           </h2>
           <p className="mx-auto mt-4 max-w-xl leading-relaxed text-gray-700">
             Everything on this page is live: the apps, the repositories, the Replay QA projects and
