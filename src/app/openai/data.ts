@@ -281,91 +281,6 @@ export const findings: Finding[] = [
   }
 ]
 
-export type ShowcaseApp = {
-  name: string
-  blurb: string
-  live: string
-  showcase: string
-  credit: string
-  shot?: string
-}
-
-/** The showcase apps we have screenshots and live URLs for. The other five come from Brian's project list. */
-export const showcaseApps: ShowcaseApp[] = [
-  {
-    name: 'Event Planning Hub',
-    blurb:
-      'An event operations hub for requests, templates, upcoming dates and readiness tracking.',
-    live: 'https://openai-sites-demos.vercel.app/event-planning-hub',
-    showcase: 'https://developers.openai.com/showcase/event-planning-hub',
-    credit: 'Sites in Codex · gpt-5.5',
-    shot: '/openai/apps/showcase-event-planning-hub.webp'
-  },
-  {
-    name: 'Launch Cal',
-    blurb: 'A product launch calendar with planning filters, risk signals and launch checklists.',
-    live: 'https://openai-sites-demos.vercel.app/launch-cal',
-    showcase: 'https://developers.openai.com/showcase/launch-cal',
-    credit: 'Sites in Codex · gpt-5.5',
-    shot: '/openai/apps/showcase-launch-cal.webp'
-  },
-  {
-    name: 'Lumen',
-    blurb: 'Find accessibility issues in a page, apply selected fixes and compare the result.',
-    live: 'https://lumen-accessibility-api.openai.chatgpt.site/',
-    showcase: 'https://developers.openai.com/showcase/lumen',
-    credit: 'Sites · GPT-6 Astra',
-    shot: '/openai/apps/showcase-lumen.webp'
-  },
-  {
-    name: 'Architecture Studio',
-    blurb: 'A room planner with a 2D floor plan and a synchronized 3D view.',
-    live: 'https://architecture-studio.openai.chatgpt.site/',
-    showcase: 'https://developers.openai.com/showcase/architecture-studio',
-    credit: 'Codex · GPT-6 Astra',
-    shot: '/openai/apps/showcase-architecture-studio.webp'
-  }
-]
-
-export type ShowcaseFinding = {
-  app: string
-  title: string
-  evidence: string
-  kind: 'Dead control' | 'Timeout' | 'Payload'
-}
-
-export const showcaseFindings: ShowcaseFinding[] = [
-  {
-    app: 'Event Planning Hub',
-    title: 'The Post button on owner updates has no click handler, so updates never post.',
-    evidence:
-      'The report names the element, shows the click in the recording and points at the source where no handler is attached.',
-    kind: 'Dead control'
-  },
-  {
-    app: 'Launch Cal',
-    title: 'Next month has no click handler, so the calendar stays on June 2026.',
-    evidence:
-      'The recording shows the click landing with no state change and no request. The report cites the control and its source.',
-    kind: 'Dead control'
-  },
-  {
-    app: 'Lumen',
-    title:
-      'The bundled sample review times out after about 20 seconds, blocking the core workflow.',
-    evidence:
-      'The network timeline shows the request that never returns, with its timing, next to the frame the user was left on.',
-    kind: 'Timeout'
-  },
-  {
-    app: 'Architecture Studio',
-    title: 'The 2D editor loads about 756 KB of decoded 3D code on every first visit.',
-    evidence:
-      'The report lists the script request, its decoded size and the modules inside it that the 2D view never calls.',
-    kind: 'Payload'
-  }
-]
-
 /** What Codex established with its own checks, taken from the pull request descriptions it wrote. */
 export const codexChecks = {
   levelUp: [
@@ -383,10 +298,6 @@ export const codexChecks = {
 }
 
 import type { BugCardData } from './components/OpenAIBugCards'
-
-const SHOWCASE_SHOT: Record<string, string> = Object.fromEntries(
-  showcaseApps.filter((a) => a.shot).map((a) => [a.name, a.shot as string])
-)
 
 /** The Part 2 findings as bug cards, in the format /bugs uses. */
 export const findingCards: BugCardData[] = findings.map((f) => ({
@@ -409,16 +320,4 @@ export const findingCards: BugCardData[] = findings.map((f) => ({
   actual: f.actual,
   expected: f.expected,
   report: f.report
-}))
-
-/** The showcase findings as bug cards. Severity, recordings and report links arrive with the projects. */
-export const showcaseCards: BugCardData[] = showcaseFindings.map((f, i) => ({
-  id: `showcase-${i}`,
-  title: f.title,
-  category: f.kind,
-  why: f.evidence,
-  project: f.app,
-  thumbnail: SHOWCASE_SHOT[f.app],
-  thumbnailAlt: `${f.app} on OpenAI's showcase`,
-  finding: f.evidence
 }))

@@ -13,7 +13,7 @@ export const viewport = privatePageViewport
 export default function Page() {
   return (
     <PrivatePage slug="replit">
-      <ComingSoon company="Replit" />
+      <ComingSoon />
     </PrivatePage>
   )
 }
