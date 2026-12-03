@@ -196,9 +196,7 @@ export function Story() {
           <div className="max-w-3xl">
             <div>
               <Eyebrow>What Replay QA found</Eyebrow>
-              <H2>
-                {SHOWCASE_BUG_TOTAL} issues across nine apps, each with its evidence attached.
-              </H2>
+              <H2>We found {SHOWCASE_BUG_TOTAL} issues across nine apps.</H2>
               <p className="mt-5 leading-relaxed text-gray-700">
                 Every report carries the recording of the journey, the frame where the behavior
                 appeared, the DOM state and hit test at that frame, the network requests with their
