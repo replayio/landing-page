@@ -1,7 +1,6 @@
 import Image from 'next/image'
-import { ArrowUpRight, GitPullRequest } from 'lucide-react'
+import { GitPullRequest } from 'lucide-react'
 import { Container } from '~/components/Container'
-import { Button } from '~/components/Button'
 import { Window } from './Window'
 import { OpenAIBugCards } from './OpenAIBugCards'
 import { Replay } from './Replay'
@@ -102,7 +101,7 @@ export function Story() {
               Prepared for OpenAI · December 2026
             </span>
             <h1 className="text-balance font-display text-4xl font-bold leading-[1.08] tracking-tight text-gray-900 sm:text-6xl">
-              Replay QA gives Codex eyes on the runtime.
+              Replay gives Codex QA superpowers.
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-gray-700">
               We ran Replay QA against nine apps from OpenAI’s public showcase. Then we built two
@@ -111,13 +110,18 @@ export function Story() {
             </p>
           </div>
 
-          <div className="mx-auto mt-14 grid max-w-5xl gap-5 md:grid-cols-2">
+          <p className="mx-auto mt-14 max-w-5xl text-xs font-semibold uppercase tracking-[0.18em] text-gray-500">
+            What we did
+          </p>
+          <div className="mx-auto mt-4 grid max-w-5xl gap-5 md:grid-cols-2">
             <a
               href="#part-1"
               className="group rounded-2xl border border-gray-200 bg-white p-7 transition hover:border-gray-900"
             >
-              <p className="font-display text-4xl font-bold text-accent">1</p>
-              <h2 className="mt-3 text-xl font-bold text-gray-900">Nine showcase apps</h2>
+              <p className="font-display text-xl font-bold text-accent">1</p>
+              <h2 className="mt-2 text-xl font-bold text-gray-900">
+                We tested nine OpenAI showcase apps
+              </h2>
               <p className="mt-2 text-sm leading-relaxed text-gray-700">
                 Replay QA explored each app the way a user would and filed 181 issues, each with a
                 recording, the frame, the DOM and the request behind it.
@@ -130,9 +134,9 @@ export function Story() {
               href="#part-2"
               className="group rounded-2xl border border-gray-200 bg-white p-7 transition hover:border-gray-900"
             >
-              <p className="font-display text-4xl font-bold text-accent">2</p>
-              <h2 className="mt-3 text-xl font-bold text-gray-900">
-                Two SaaS apps built with Codex
+              <p className="font-display text-xl font-bold text-accent">2</p>
+              <h2 className="mt-2 text-xl font-bold text-gray-900">
+                We built two SaaS apps with Codex
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-gray-700">
                 Codex’s own checks passed on every PR. Replay QA found 18 bugs in the same two apps,
@@ -494,27 +498,6 @@ export function Story() {
             could read it. With Replay QA inside Codex’s own testing step, every pull request Codex
             opens would carry that evidence from the start.
           </p>
-        </Container>
-      </section>
-
-      {/* CTA */}
-      <section className="border-t border-gray-100 bg-[#FCFCFC]">
-        <Container className="py-20 text-center lg:py-24">
-          <h2 className="text-balance text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
-            Let’s put Replay QA on Codex’s pull requests.
-          </h2>
-          <p className="mx-auto mt-4 max-w-xl leading-relaxed text-gray-700">
-            Everything on this page is live: the apps, the repositories, the Replay QA projects and
-            every recording. We can start with the same three PRs.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <Button href="/contact" size="base">
-              Talk to us
-            </Button>
-            <Button href={LINKS.levelUp.project} target="_blank" variant="outline" size="base">
-              Open the Level Up project <ArrowUpRight className="ml-1 h-4 w-4" />
-            </Button>
-          </div>
         </Container>
       </section>
     </main>
