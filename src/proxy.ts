@@ -170,6 +170,13 @@ export function proxy(request: NextRequest) {
   // Built from request.url rather than nextUrl.clone(): NextURL re-applies the framework's own
   // trailing-slash normalisation on write, which puts the slash straight back and redirects the
   // page to itself.
+  // /openai is linked by hand as /OpenAI; routes are case-sensitive, so fold it here.
+  if (pathname !== '/openai' && pathname.toLowerCase() === '/openai') {
+    const target = new URL(request.url)
+    target.pathname = '/openai'
+    return NextResponse.redirect(target, 308)
+  }
+
   if (pathname.length > 1 && pathname.endsWith('/')) {
     const target = new URL(request.url)
     target.pathname = pathname.replace(/\/+$/, '')

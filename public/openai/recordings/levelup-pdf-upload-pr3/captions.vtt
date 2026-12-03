@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:06.365 --> 00:00:08.901
+Start from the verified reach start
+
+00:00:08.901 --> 00:00:11.910
+Click the "Create new" button in the workspace overview top bar to open the create-content menu
+
+00:00:11.910 --> 00:00:16.366
+Choose "Handbook section" in the Create new menu to open the new handbook section form
+
+00:00:16.366 --> 00:00:19.708
+The New handbook section dialog is open with the upload control present; the journey's next step (4) is attaching the built-in PDF to the 'Upload handbook PD…
+
+00:00:19.708 --> 00:00:23.648
+The PDF is imported (title pre-filled, content populated). Continue the journey: step 5 clears the Title field so the journey's own title can be typed. Selec…
+
+00:00:23.648 --> 00:00:26.149
+The dialog is open with the PDF imported. Step 5 requires clearing the Title field: it is focused, so select-all and delete.
+
+00:00:26.149 --> 00:00:28.933
+Continue the retained workflow: title field is focused with the pre-filled value; clear it then type the journey title. Typing with replacement clears the ex…
+
+00:00:28.933 --> 00:00:31.184
+Title already holds the journey's value; the next retained workflow step is typing the category into the Category field before saving.
+
+00:00:31.184 --> 00:00:46.184
+The form is fully prepared (PDF imported, title and category entered); the retained workflow's next action is committing with the Save handbook section button.
+
+00:01:06.027 --> 00:01:21.027
+Verify the outcome of: Attach the built-in PDF test document to the 'Upload handbook PDF' import control so the app imports its text into the section
+
+00:02:29.865 --> 00:02:31.065
+Verify the outcome of: Clear the Title field with select-all and delete so the imported pre-fill can be replaced by this journey's own title
+
+00:02:31.065 --> 00:02:46.065
+Type the section title into the Title field
+
+00:02:47.549 --> 00:03:02.549
+Type the section category into the Category field
+
+00:03:06.685 --> 00:03:21.685
+Verify the outcome of: Click "Save handbook section" to commit the imported section
