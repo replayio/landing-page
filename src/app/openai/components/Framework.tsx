@@ -105,7 +105,7 @@ export function Framework() {
   return (
     <>
       {/* The premise and the wall */}
-      <section className="border-t border-gray-100">
+      <section id="premise" className="scroll-mt-24 border-t border-gray-100">
         <Container className="py-20 lg:py-24">
           <Reveal>
             <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
@@ -141,7 +141,7 @@ export function Framework() {
       </section>
 
       {/* What Replay records, and what Replay QA does with it */}
-      <section className="border-t border-gray-100 bg-[#FCFCFC]">
+      <section id="how-it-works" className="scroll-mt-24 border-t border-gray-100 bg-[#FCFCFC]">
         <Container className="py-20 lg:py-24">
           <Reveal>
             <div className="mx-auto max-w-5xl">
@@ -192,7 +192,7 @@ export function Framework() {
       </section>
 
       {/* The same bug, two reports */}
-      <section className="border-t border-gray-100">
+      <section id="one-bug" className="scroll-mt-24 border-t border-gray-100">
         <Container className="py-20 lg:py-24">
           <Reveal>
             <div className="max-w-2xl">
@@ -306,7 +306,7 @@ export function Framework() {
       </section>
 
       {/* Proof so far */}
-      <section className="border-t border-gray-100 bg-[#FCFCFC]">
+      <section id="proof" className="scroll-mt-24 border-t border-gray-100 bg-[#FCFCFC]">
         <Container className="py-20 lg:py-24">
           <Reveal>
             <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-start lg:gap-16">
