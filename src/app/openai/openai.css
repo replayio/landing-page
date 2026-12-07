@@ -127,6 +127,30 @@
 ul + .oa-wall + ul .oa-wall-item {
   transform: translateX(6px);
 }
+/* Items behind the wall: struck through in the accent, with a small "not available" mark. */
+.oa-wall-blocked {
+  position: relative;
+  text-decoration: line-through;
+  text-decoration-color: rgba(240, 45, 94, 0.55);
+  text-decoration-thickness: 1px;
+}
+.oa-wall-blocked::after {
+  content: '';
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(240, 45, 94, 0.6);
+  background: linear-gradient(
+    135deg,
+    transparent 40%,
+    rgba(240, 45, 94, 0.6) 40% 60%,
+    transparent 60%
+  );
+}
 .oa-wall-item.is-in {
   opacity: 1;
   transform: none;
@@ -148,6 +172,35 @@ ul + .oa-wall + ul .oa-wall-item {
 }
 @media (prefers-reduced-motion: reduce) {
   .oa-bar {
+    transition: none;
+  }
+}
+
+/* Floating table of contents (TableOfContents.tsx): ticks only until hovered or focused. */
+.oa-toc {
+  transition: opacity 0.3s ease;
+}
+.oa-toc-label {
+  display: inline-block;
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    max-width 0.3s ease,
+    opacity 0.2s ease;
+}
+.oa-toc:hover .oa-toc-label,
+.oa-toc:focus-within .oa-toc-label {
+  max-width: 260px;
+  opacity: 1;
+  transition:
+    max-width 0.35s ease,
+    opacity 0.3s ease 0.08s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .oa-toc,
+  .oa-toc-label,
+  .oa-toc-tick {
     transition: none;
   }
 }

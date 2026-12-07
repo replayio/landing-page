@@ -6,6 +6,7 @@ import { OpenAIBugCards } from './OpenAIBugCards'
 import { Replay } from './Replay'
 import { Framework } from './Framework'
 import { Reveal } from './Reveal'
+import { TableOfContents } from './TableOfContents'
 import { LINKS, findingCards } from '../data'
 import {
   SHOWCASE_BUG_TOTAL,
@@ -106,6 +107,7 @@ function ShowcaseCard({ app }: { app: ShowcaseApp }) {
 export function Story() {
   return (
     <main className="oa-prose bg-white">
+      <TableOfContents />
       {/* Hero */}
       <section className="relative overflow-hidden bg-[#FCFCFC]">
         <div
@@ -131,8 +133,22 @@ export function Story() {
 
       <Framework />
 
+      {/* Divider: the experiments */}
+      <section id="experiments" className="scroll-mt-24 bg-[#0b1736] text-white">
+        <Container className="py-24 lg:py-36">
+          <Reveal>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent-light">
+              Put to the test
+            </p>
+            <h2 className="mt-4 max-w-4xl text-balance text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
+              Running Replay QA against Codex-built apps.
+            </h2>
+          </Reveal>
+        </Container>
+      </section>
+
       {/* What we did */}
-      <section className="border-t border-gray-100">
+      <section id="what-we-did" className="scroll-mt-24 border-t border-gray-100">
         <Container className="py-20 lg:py-24">
           <Reveal>
             <p className="mx-auto max-w-5xl text-xs font-semibold uppercase tracking-[0.18em] text-gray-500">
@@ -184,7 +200,7 @@ export function Story() {
         lede="Each app on developers.openai.com/showcase was built with Codex or Sites. We pointed Replay QA at the live demos with no source access and no instructions beyond the URL."
       />
 
-      <section>
+      <section id="showcase-apps" className="scroll-mt-24">
         <Container className="py-20 lg:py-24">
           <Reveal>
             <div className="max-w-2xl">
@@ -204,7 +220,10 @@ export function Story() {
         </Container>
       </section>
 
-      <section className="border-t border-gray-100 bg-[#FCFCFC]">
+      <section
+        id="showcase-findings"
+        className="scroll-mt-24 border-t border-gray-100 bg-[#FCFCFC]"
+      >
         <Container className="py-20 lg:py-24">
           <Reveal>
             <div className="max-w-3xl">
@@ -251,7 +270,7 @@ export function Story() {
       />
 
       {/* 2.1 The two apps */}
-      <section>
+      <section id="codex-apps" className="scroll-mt-24">
         <Container className="py-20 lg:py-24">
           <Reveal>
             <div className="max-w-2xl">
@@ -311,7 +330,7 @@ export function Story() {
       </section>
 
       {/* 2.3 What Replay QA found */}
-      <section className="border-t border-gray-100">
+      <section id="codex-findings" className="scroll-mt-24 border-t border-gray-100">
         <Container className="py-20 lg:py-24">
           <Reveal>
             <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
@@ -399,7 +418,7 @@ export function Story() {
       </section>
 
       {/* Fix loop */}
-      <section className="border-t border-gray-100 bg-[#FCFCFC]">
+      <section id="fix-loop" className="scroll-mt-24 border-t border-gray-100 bg-[#FCFCFC]">
         <Container className="py-20 lg:py-24">
           <Reveal>
             <div className="max-w-2xl">
@@ -496,7 +515,7 @@ export function Story() {
       </section>
 
       {/* 2.4 Codex with Replay QA */}
-      <section className="border-t border-gray-100">
+      <section id="closing" className="scroll-mt-24 border-t border-gray-100">
         <Container className="py-20 lg:py-24">
           <Reveal>
             <div className="max-w-2xl">

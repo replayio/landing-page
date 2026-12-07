@@ -72,7 +72,7 @@ export function ObservabilityWall() {
           <li
             key={right}
             className={clsx(
-              'oa-wall-item rounded-lg border border-dashed border-gray-300 px-3 py-2 text-sm text-gray-500',
+              'oa-wall-item oa-wall-blocked rounded-lg border border-dashed border-accent/50 bg-accent/[0.03] px-3 py-2 text-sm text-gray-500',
               shown >= i * 2 + 2 && 'is-in'
             )}
           >
