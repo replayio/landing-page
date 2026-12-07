@@ -309,8 +309,7 @@ export function Story() {
               <Eyebrow>More findings</Eyebrow>
               <H2>More findings in OpenAI showcase apps</H2>
               <p className="mt-5 leading-relaxed text-gray-700">
-                Pick a group, then click a card for the summary, the journey recording and the full
-                report on qa.replay.io.
+                A few more examples of the range of issues Replay QA discovered.
               </p>
             </div>
           </Reveal>
