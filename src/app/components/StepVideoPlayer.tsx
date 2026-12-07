@@ -7,14 +7,16 @@ import { MOBILE_MEDIA } from './AutoplayVideo'
 // Each step plays the first STEP_SECONDS of its /how-it-works clip, then the next step takes over, on a loop.
 const STEP_SECONDS = 5
 
-const steps: Array<{
+export type Step = {
   title: string
   body: string
   src: string
   mobileSrc: string
   poster: string
   label: string
-}> = [
+}
+
+const defaultSteps: Step[] = [
   {
     title: 'Explores',
     body: 'Opens the app in a real browser and discovers its user journeys, including ones nobody specified.',
@@ -62,7 +64,8 @@ const subscribeMobile = (onChange: () => void) => {
 }
 const getMobile = () => window.matchMedia(mobileQuery).matches
 
-export function StepVideoPlayer() {
+/** `steps` swaps the copy (and clips) while keeping the loop, cards and carousel. */
+export function StepVideoPlayer({ steps = defaultSteps }: { steps?: Step[] } = {}) {
   const rootRef = useRef<HTMLDivElement>(null)
   const trackRef = useRef<HTMLDivElement>(null)
   const settleTimer = useRef<number | undefined>(undefined)
