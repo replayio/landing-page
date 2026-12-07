@@ -85,3 +85,69 @@
     opacity: 1 !important;
   }
 }
+
+/* Scroll reveal (Reveal.tsx): a short fade and 10px rise, once, on first entry into the viewport. */
+.oa-reveal {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.55s ease-out,
+    transform 0.55s ease-out;
+}
+.oa-reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .oa-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* The observability wall (ObservabilityWall.tsx): stripes drift downward on a loop; rows build in. */
+.oa-wall {
+  background: repeating-linear-gradient(180deg, #111827 0 10px, #9ca3af 10px 20px);
+  background-size: 100% 20px;
+  animation: oa-wall-drift 1.6s linear infinite;
+}
+@keyframes oa-wall-drift {
+  to {
+    background-position: 0 20px;
+  }
+}
+.oa-wall-item {
+  opacity: 0;
+  transform: translateX(-6px);
+  transition:
+    opacity 0.4s ease-out,
+    transform 0.4s ease-out;
+}
+ul + .oa-wall + ul .oa-wall-item {
+  transform: translateX(6px);
+}
+.oa-wall-item.is-in {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .oa-wall {
+    animation: none;
+  }
+  .oa-wall-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Findings-by-category bars (CategoryBars.tsx): each grows to its width, top to bottom. */
+.oa-bar {
+  transition: width 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .oa-bar {
+    transition: none;
+  }
+}

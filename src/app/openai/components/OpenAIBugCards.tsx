@@ -7,6 +7,7 @@ import { ArrowUpRight, Bug as BugIcon, X } from 'lucide-react'
 import { Button } from '~/components/Button'
 import type { Recording } from '../data'
 import { Replay } from './Replay'
+import { Reveal } from './Reveal'
 // The bug gallery's card and modal styles (src/app/bugs), so these read the same as /bugs.
 import '~/app/bugs/bugs.css'
 
@@ -245,8 +246,10 @@ export function OpenAIBugCards({ bugs }: { bugs: BugCardData[] }) {
   return (
     <>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {bugs.map((bug) => (
-          <Card key={bug.id} bug={bug} onOpen={() => setOpen(bug)} />
+        {bugs.map((bug, i) => (
+          <Reveal key={bug.id} delay={Math.min(i, 5) * 70}>
+            <Card bug={bug} onOpen={() => setOpen(bug)} />
+          </Reveal>
         ))}
       </div>
       <Modal bug={open} onClose={() => setOpen(null)} />
