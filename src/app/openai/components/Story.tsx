@@ -121,8 +121,8 @@ export function Story() {
               <Eyebrow>The apps</Eyebrow>
               <H2>What we tested.</H2>
               <p className="mt-5 leading-relaxed text-gray-700">
-                All nine, with their live URLs and the Replay QA results for each. Every one is a
-                working demo OpenAI publishes as an example of what Codex and Sites can build.
+                Every app is a working demo OpenAI published as an example of what Codex and Sites
+                can build.
               </p>
             </div>
             <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
