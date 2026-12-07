@@ -122,9 +122,8 @@ export function Story() {
               Codex can’t see what the app did. Replay can.
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-gray-700">
-              We ran Replay QA against nine apps from OpenAI’s public showcase. Then we built two
-              SaaS apps from scratch with Codex and GPT‑6.2 Astra, let Codex test its own work, and
-              ran Replay QA on every pull request.
+              With Replay, Codex can find the bugs its own tests pass, trace each one to the line
+              that caused it, and prove the fix on the next preview.
             </p>
           </div>
         </Container>
