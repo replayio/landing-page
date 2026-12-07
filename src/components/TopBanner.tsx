@@ -21,6 +21,9 @@ const HIDDEN_ON = new Set([HREF])
 
 // A short grace period so the panel doesn't snap shut when the pointer grazes its edge.
 const CLOSE_DELAY_MS = 200
+// How long the pointer must rest on the bar before it opens, so passing over it on the way to
+// the browser's tabs or address bar doesn't drop the panel down.
+const OPEN_DELAY_MS = 450
 
 /**
  * Site-wide announcement bar above the header. Rendering it also reserves its height through
@@ -35,18 +38,22 @@ export function TopBanner() {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
   const [loaded, setLoaded] = useState(false)
-  const closeTimer = useRef<number | undefined>(undefined)
+  const timer = useRef<number | undefined>(undefined)
   const videoRef = useRef<HTMLVideoElement | null>(null)
 
-  const show = useCallback(() => {
-    window.clearTimeout(closeTimer.current)
-    setLoaded(true)
-    setOpen(true)
+  // One timer serves both directions, so leaving cancels a pending open and re-entering
+  // cancels a pending close.
+  const show = useCallback((delay = 0) => {
+    window.clearTimeout(timer.current)
+    timer.current = window.setTimeout(() => {
+      setLoaded(true)
+      setOpen(true)
+    }, delay)
   }, [])
 
   const hide = useCallback((delay = CLOSE_DELAY_MS) => {
-    window.clearTimeout(closeTimer.current)
-    closeTimer.current = window.setTimeout(() => setOpen(false), delay)
+    window.clearTimeout(timer.current)
+    timer.current = window.setTimeout(() => setOpen(false), delay)
   }, [])
 
   // Pause playback whenever the panel closes, so nothing keeps playing out of sight.
@@ -54,7 +61,7 @@ export function TopBanner() {
     if (!open) videoRef.current?.pause()
   }, [open])
 
-  useEffect(() => () => window.clearTimeout(closeTimer.current), [])
+  useEffect(() => () => window.clearTimeout(timer.current), [])
 
   if (HIDDEN_ON.has(pathname)) return null
 
@@ -76,9 +83,9 @@ export function TopBanner() {
           'fixed top-0 z-[60] w-full bg-gray-900 text-white transition-shadow duration-300',
           open && 'shadow-[0_18px_40px_rgba(0,0,0,0.35)]'
         )}
-        onMouseEnter={() => canHover() && show()}
+        onMouseEnter={() => canHover() && show(OPEN_DELAY_MS)}
         onMouseLeave={() => hide()}
-        onFocus={show}
+        onFocus={() => show()}
         onBlur={onBlur}
         onKeyDown={onKeyDown}
       >
