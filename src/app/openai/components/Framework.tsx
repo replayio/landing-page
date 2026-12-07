@@ -1,7 +1,8 @@
 import Image from 'next/image'
-import { Check } from 'lucide-react'
+import { ArrowUpRight, Check } from 'lucide-react'
 import { Container } from '~/components/Container'
 import { Reveal } from './Reveal'
+import { Replay } from './Replay'
 import { ObservabilityWall } from './ObservabilityWall'
 import { CategoryBars } from './CategoryBars'
 import { QuoteGallery, type Quote } from './QuoteGallery'
@@ -196,79 +197,107 @@ export function Framework() {
           <Reveal>
             <div className="max-w-2xl">
               <Eyebrow>The difference, on one bug</Eyebrow>
-              <H2>Two QA tools saw the same dead button. Only one could say why.</H2>
+              <H2>
+                Codex tested PDF import and passed it. With Replay QA, it would have seen the bug.
+              </H2>
               <p className="mt-5 leading-relaxed text-gray-700">
-                CallVance won a Bolt.new $1M contest. We ran it through Replay QA and other QA
-                tools. Both found that Download Data in Settings does nothing. The reports are where
-                they part ways.
+                Level Up is one of the two apps we built with Codex + Astra. PR #2 added handbook
+                import. Here is what Codex wrote about its own verification, next to the report
+                Replay QA filed against the same preview.
               </p>
             </div>
             <div className="mt-12 grid gap-6 lg:grid-cols-2">
               <figure className="overflow-hidden rounded-2xl border border-gray-200 bg-white">
                 <figcaption className="flex items-center justify-between border-b border-gray-200 px-5 py-3">
-                  <span className="text-sm font-semibold text-gray-900">QA Wolf</span>
+                  <span className="text-sm font-semibold text-gray-900">Codex, on its own</span>
                   <span className="rounded-full border border-gray-200 bg-gray-50 px-2 py-0.5 text-xs font-medium text-gray-600">
-                    Sees the symptom
+                    Verified the route it built
                   </span>
                 </figcaption>
-                <Image
-                  src="/openai/deck/qawolf-dead-button.webp"
-                  alt="QA Wolf report: Download Data produces no export or visible result, with steps to reproduce"
-                  width={958}
-                  height={752}
-                  className="block h-auto w-full"
-                />
+                <blockquote className="border-b border-gray-200 bg-[#f7f7f8] px-5 py-4 text-sm leading-relaxed text-gray-700">
+                  “A fresh browser workspace completed generation, text PDF segmentation, scan OCR,
+                  editing after reload and printing. The deployed revision passed the same browser
+                  workflow using a new owner account. The import covered a two-section text PDF and
+                  an English scan with a selectable footer. The production build and all three
+                  database integration tests passed.”
+                  <footer className="mt-2 text-xs text-gray-500">
+                    Codex, in the PR #2 description
+                  </footer>
+                </blockquote>
+                <div className="border-b border-gray-200 bg-[#f7f7f8] p-4">
+                  <Replay
+                    recording={{ slug: 'levelup-pdf-upload-pr2', window: [9000, 24000] }}
+                    title="Level Up: import a handbook section from a PDF, PR #2 preview"
+                  />
+                </div>
                 <p className="border-t border-gray-200 px-5 py-4 text-sm leading-relaxed text-gray-700">
-                  Steps to reproduce, expected, actual. The Network panel is empty after the click.
-                  Nothing about what is causing it.
+                  Every check asserted an outcome on the Handbook page, and every one passed. The
+                  dialog a manager reaches from <em>Create new → Handbook section</em> was never
+                  opened, so nobody saw that it has no file picker.
                 </p>
               </figure>
               <figure className="overflow-hidden rounded-2xl border border-accent/30 bg-white">
                 <figcaption className="flex items-center justify-between border-b border-gray-200 px-5 py-3">
-                  <span className="text-sm font-semibold text-gray-900">Replay QA</span>
+                  <span className="text-sm font-semibold text-gray-900">Codex with Replay QA</span>
                   <span className="rounded-full border border-accent/20 bg-accent/5 px-2 py-0.5 text-xs font-medium text-accent">
                     Names the cause
                   </span>
                 </figcaption>
+                <div className="grid gap-4 p-5 sm:grid-cols-2">
+                  <div className="rounded-xl border border-red-200 bg-red-50/50 p-4">
+                    <p className="text-xs font-bold uppercase tracking-wider text-red-700">
+                      Actual
+                    </p>
+                    <p className="mt-2 text-sm leading-relaxed text-gray-700">
+                      The New handbook section dialog renders only the template select, Title,
+                      Category and Content fields. The recorded page has 0{' '}
+                      <code className="text-xs">input[type=file]</code> elements and 0 occurrences
+                      of the word “upload”.
+                    </p>
+                  </div>
+                  <div className="rounded-xl border border-green-200 bg-green-50/50 p-4">
+                    <p className="text-xs font-bold uppercase tracking-wider text-green-700">
+                      Expected
+                    </p>
+                    <p className="mt-2 text-sm leading-relaxed text-gray-700">
+                      The dialog should present the “Upload handbook PDF” control the app already
+                      implements, so a user can attach a PDF and start the import.
+                    </p>
+                  </div>
+                </div>
+                <div className="border-t border-gray-200 px-5 py-4">
+                  <p className="text-xs font-bold uppercase tracking-wider text-gray-500">
+                    Root cause
+                  </p>
+                  <p className="mt-2 text-sm leading-relaxed text-gray-700">
+                    The app’s own source, <code className="text-xs">src/dialogs.tsx</code> line 201,
+                    gates the upload control behind{' '}
+                    <code className="text-xs">{'kind === "handbook" && item'}</code>, an edit-only
+                    condition, so it never renders in the New dialog.
+                  </p>
+                </div>
                 <Image
-                  src="/openai/deck/replay-dead-button.webp"
-                  alt="Replay QA report: the Download Data button is rendered with no onClick prop, with the source lines and evidence"
-                  width={1588}
-                  height={1204}
-                  className="block h-auto w-full"
-                />
+                  src="/openai/frames/pdf-dialog-pr3.webp"
+                  alt="The same dialog on the PR #3 preview, now with Upload handbook PDF and an imported document"
+                  width={2568}
+                  height={1448}
+                  className="block h-auto w-full border-t border-gray-200"
+                />{' '}
                 <p className="border-t border-gray-200 px-5 py-4 text-sm leading-relaxed text-gray-700">
-                  The button is created with no onClick prop at lines 32494 to 32515 of the bundle,
-                  unlike its sibling Reset Password button just above it. The evidence is the
-                  rendering code for the component, with hit counts from the recording. An agent can
-                  fix this without guessing.
+                  Replay mapped that route as one of 69 journeys, ran it, and pointed Codex at the
+                  one condition to change. Codex fixed it in a +15 −5 patch and Replay reran the
+                  journey on PR #3 to confirm. The full loop is in Part 2 below.
                 </p>
-              </figure>
-            </div>
-            <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_1.6fr] lg:items-start">
-              <figure className="overflow-hidden rounded-2xl border border-gray-200 bg-white">
-                <Image
-                  src="/openai/deck/layout-shift-chronology.webp"
-                  alt="Replay QA chronology: before the shift div.card is 384 by 138 px, after it has grown by 287 px"
-                  width={928}
-                  height={936}
-                  className="block h-auto w-full"
-                />
-              </figure>
-              <figure className="flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white">
-                <Image
-                  src="/openai/deck/layout-shift-root-cause.webp"
-                  alt="Replay QA root cause for the CallVance layout shift, citing the component, the React commit and a logpoint"
-                  width={1814}
-                  height={1312}
-                  className="block h-auto w-full"
-                />
-                <p className="border-t border-gray-200 px-5 py-4 text-sm leading-relaxed text-gray-700">
-                  The same app has a layout shift while it loads: a card grows by 287 px and pushes
-                  the form below it. Layout shifts, glitches and performance bugs are the class
-                  other QA tools miss entirely. Replay QA finds them by analyzing the recording,
-                  then traces this one to a loading skeleton that reserves no height, down to the
-                  React commit and the state change that swapped it.
+                <p className="border-t border-gray-200 px-5 py-4 text-sm">
+                  <a
+                    href="https://qa.replay.io/projects/proj-level-up-mx3sgovs/bugs/bug-mx3x6f8b-l047"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 font-medium text-accent hover:opacity-80"
+                  >
+                    View the bug report in the Replay QA project
+                    <ArrowUpRight className="h-4 w-4" />
+                  </a>
                 </p>
               </figure>
             </div>
