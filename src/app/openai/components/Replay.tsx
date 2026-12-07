@@ -1,7 +1,17 @@
 'use client'
 
 import dynamic from 'next/dynamic'
-import type { Recording } from '../data'
+/** A journey recording under public/openai/recordings, and the moment in it that matters. */
+export type Recording = {
+  slug: string
+  /** `[start, end]` in ms. Omitted: play the whole journey. */
+  window?: readonly [number, number]
+  /** A phone-sized recording: shown narrower so the player is not a page tall. */
+  portrait?: boolean
+  /** A rendered frame from the recording, shown as the card thumbnail. */
+  frame?: string
+  frameAlt?: string
+}
 
 // The player and its styles load only on the client, once a recording nears the viewport.
 const Player = dynamic(() => import('~/app/bugs/components/BugReplay').then((m) => m.BugReplay), {

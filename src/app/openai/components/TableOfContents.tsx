@@ -6,13 +6,15 @@ import clsx from 'clsx'
 const ITEMS: Array<{ id: string; label: string; group?: boolean }> = [
   { id: 'premise', label: 'The premise' },
   { id: 'how-it-works', label: 'How Replay works' },
-  { id: 'one-bug', label: 'The difference, on one bug' },
-  { id: 'proof', label: 'Proof so far' },
-  { id: 'experiments', label: 'Codex-built apps', group: true },
-  { id: 'part-1', label: 'Nine showcase apps' },
-  { id: 'part-2', label: 'Two apps built with Codex' },
-  { id: 'fix-loop', label: 'From finding to verified fix' },
-  { id: 'closing', label: 'Codex with Replay QA in the loop' }
+  { id: 'showcase', label: 'OpenAI showcase', group: true },
+  { id: 'showcase-apps', label: 'The apps' },
+  { id: 'findings', label: 'What Replay QA found' },
+  { id: 'layout-shift', label: 'One bug, start to finish' },
+  { id: 'wall', label: 'The observability wall' },
+  { id: 'root-cause', label: 'Through the wall' },
+  { id: 'more-findings', label: 'More findings' },
+  { id: 'integration', label: 'Codex integration', group: true },
+  { id: 'capabilities', label: 'What Codex gets' }
 ]
 
 /**
