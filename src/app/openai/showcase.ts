@@ -495,5 +495,53 @@ export const showcaseCards: BugCardData[] = [
       'The dashboard should load showing its primary content \u2014 the "Company Pulse" hero, heading actions and metric panels \u2014 with the "Metric lineage" detail drawer closed. The drawer should only open when the user performs an action (e.g. clicks a metric panel), as it does later in the recording when the "Weekly active users" click re-opens it.',
     report:
       'https://qa.replay.io/projects/proj-openai-pulse-dashboard-nov-30-rerun-mx3h5no9/bugs/bug-mx3hpdgw-xnkx'
+  },
+  {
+    id: 'bug-mx3hcqu3-r2i7',
+    title: 'A 344 KB font preload on a 395-character interface',
+    severity: 'low',
+    category: 'Performance',
+    why: 'The homepage preloads the full InterVariable.woff2, 352,240 bytes decoded with the whole 100 to 900 weight axis, to render about 395 characters of UI labels. The browser downloads and parses all of it before any text appears.',
+    project: 'Lumen',
+    discovered: '2026-11-30',
+    thumbnail: '/openai/frames/sc-lumen-font.webp',
+    recording: {
+      slug: 'sc-lumen-font',
+      window: [5000, 15400],
+      frame: '/openai/frames/sc-lumen-font.webp'
+    },
+    finding:
+      'The homepage preloads the full InterVariable.woff2, 352,240 bytes decoded with the whole 100 to 900 weight axis, to render about 395 characters of UI labels. The browser downloads and parses all of it before any text appears.',
+    actual:
+      'The browser downloads and parses the full 352,240-byte (~344 KB decoded) InterVariable.woff2, a variable font declared for font-weight 100 900, from a single application request to /fonts/InterVariable.woff2, to render a page whose entire text content is ~395 characters of UI labels.',
+    expected:
+      'The page’s text should be served with a font payload sized to what the UI renders: a static or subset font, or a restricted weight range, of tens of kilobytes, so the client downloads and parses only the glyphs and weights the page uses.',
+    report:
+      'https://qa.replay.io/projects/proj-openai-lumen-nov-30-rerun-mx3h6xx5/bugs/bug-mx3hcqu3-r2i7'
   }
 ]
+
+/** Slide 6 of the OpenAI deck: the reviewed set of 31 bugs, by category. */
+export const DECK_BUG_TOTAL = 31
+export const deckCategories: ReadonlyArray<readonly [string, number]> = [
+  ['Functional failures', 14],
+  ['Navigation and usability', 5],
+  ['SEO', 4],
+  ['Loading performance', 3],
+  ['Rendering performance', 2],
+  ['UI and layout', 2]
+]
+
+/** Slide 10: more findings, in the deck's two groups, by card id. */
+export const moreFindingGroups: ReadonlyArray<{ title: string; ids: string[] }> = [
+  {
+    title: 'Functional and mobile UI',
+    ids: ['bug-mx3i0qe1-tx1p', 'bug-mx3i2j06-0eo4', 'bug-mx3i1jt4-gyh7', 'bug-mx3i9w47-omgy']
+  },
+  {
+    title: 'Performance',
+    ids: ['bug-mx3hrhyu-70my', 'bug-mx3hcznq-rp6b', 'bug-mx3hcqu3-r2i7']
+  }
+]
+
+export const cardById = (id: string) => showcaseCards.find((c) => c.id === id)
