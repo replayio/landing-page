@@ -75,6 +75,11 @@ const HOW_STEPS: Step[] = [
 
 const QUOTES: Quote[] = [
   {
+    text: 'Replay.io is galaxy brain tooling. Real gamechanger.',
+    who: 'Dan Abramov',
+    role: 'React maintainer'
+  },
+  {
     text: 'Of all the technologies I’ve seen this year, Replay QA makes me the most excited. This is a product I would insist on having before writing a single line of code.',
     who: 'Dave Monk',
     role: 'QA engineer, formerly Apple and Microsoft'
@@ -305,12 +310,7 @@ export function Framework() {
               </figure>
             </div>
             <div className="mt-12">
-              <p className="text-center text-xs font-semibold uppercase tracking-wider text-gray-500">
-                What people say
-              </p>
-              <div className="mt-4">
-                <QuoteGallery quotes={QUOTES} />
-              </div>
+              <QuoteGallery quotes={QUOTES} />
             </div>
           </Reveal>
         </Container>

@@ -119,7 +119,7 @@ export function Story() {
               Prepared for OpenAI · December 2026
             </span>
             <h1 className="text-balance font-display text-4xl font-bold leading-[1.08] tracking-tight text-gray-900 sm:text-6xl">
-              Replay gives Codex QA superpowers.
+              Codex can’t see what the app did. Replay can.
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-gray-700">
               We ran Replay QA against nine apps from OpenAI’s public showcase. Then we built two
