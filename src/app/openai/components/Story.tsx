@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import { ArrowUpRight, Globe, Plug } from 'lucide-react'
 import { Container } from '~/components/Container'
+import Hyperspace from '~/app/components/hero/hyperspace'
 import { FindingTabs } from './FindingTabs'
 import { Replay } from './Replay'
 import { Framework } from './Framework'
@@ -72,11 +73,10 @@ export function Story() {
       <TableOfContents />
       {/* Hero */}
       <section className="relative overflow-hidden bg-[#FCFCFC]">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 h-[520px] bg-[radial-gradient(60%_60%_at_50%_0%,rgba(240,45,94,0.10),transparent_70%)]"
-        />
-        <Container className="relative pb-16 pt-[120px] lg:pb-24 lg:pt-[150px]">
+        <div className="absolute inset-0 animate-fadeIn">
+          <Hyperspace className="opacity-10" />
+        </div>
+        <Container className="relative z-10 pb-16 pt-[120px] lg:pb-24 lg:pt-[150px]">
           <div className="mx-auto max-w-3xl text-center">
             <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-accent/15 bg-accent/5 px-3 py-1 text-sm text-slate-700">
               <span className="h-1.5 w-1.5 rounded-full bg-accent" />
