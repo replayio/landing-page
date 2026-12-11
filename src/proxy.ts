@@ -225,5 +225,7 @@ export const config = {
   // `rly` is the PostHog reverse proxy (see the rewrites in next.config.js). It is excluded rather
   // than short-circuited inside the handler because it is machine traffic on every pageview, and
   // the handler would otherwise hang agent discovery Link headers off analytics ingest responses.
-  matcher: ['/', '/((?!_next|_vercel|api|rly).*)']
+  // `rootcauser` is forwarded verbatim to its worker (src/app/rootcauser): no trailing-slash
+  // redirect, Link headers or attribution cookie there.
+  matcher: ['/', '/((?!_next|_vercel|api|rly|rootcauser(?:/|$)).*)']
 }
