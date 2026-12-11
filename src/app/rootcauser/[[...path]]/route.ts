@@ -42,14 +42,9 @@ function pick(from: Headers, names: readonly string[]): Headers {
   return picked
 }
 
-/** Aborts on the client's disconnect or at the timeout. TypeScript 5.4 lacks `AbortSignal.any`. */
-function upstreamSignal(client: AbortSignal): AbortSignal {
-  const controller = new AbortController()
-  const abort = () => controller.abort()
-  if (client.aborted) abort()
-  client.addEventListener('abort', abort)
-  AbortSignal.timeout(UPSTREAM_TIMEOUT_MS).addEventListener('abort', abort)
-  return controller.signal
+// The runtime (Node >= 20.3) has `AbortSignal.any`; TypeScript 5.4's DOM lib does not declare it.
+const anySignal = AbortSignal as typeof AbortSignal & {
+  any(signals: AbortSignal[]): AbortSignal
 }
 
 async function forward(request: Request): Promise<Response> {
@@ -69,7 +64,8 @@ async function forward(request: Request): Promise<Response> {
     body: request.body,
     duplex: 'half',
     redirect: 'manual',
-    signal: upstreamSignal(request.signal)
+    // Aborts on the client's disconnect or at the timeout.
+    signal: anySignal.any([request.signal, AbortSignal.timeout(UPSTREAM_TIMEOUT_MS)])
   }
 
   let upstream: Response
