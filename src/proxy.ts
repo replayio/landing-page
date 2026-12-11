@@ -227,5 +227,5 @@ export const config = {
   // the handler would otherwise hang agent discovery Link headers off analytics ingest responses.
   // `rootcauser` is forwarded verbatim to its worker (src/app/rootcauser): no trailing-slash
   // redirect, Link headers or attribution cookie there.
-  matcher: ['/', '/((?!_next|_vercel|api|rly|rootcauser).*)']
+  matcher: ['/', '/((?!_next|_vercel|api|rly|rootcauser(?:/|$)).*)']
 }

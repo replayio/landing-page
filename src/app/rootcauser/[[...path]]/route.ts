@@ -8,7 +8,8 @@ const TOKEN = process.env.ROOTCAUSER_WORKER_TOKEN
 export const dynamic = 'force-dynamic'
 export const maxDuration = 300
 
-// Ends the exchange before the platform does, so a hung worker gets our 503 rather than a 504.
+// Ends the exchange before the platform does. Before the response head, a hung worker gets our 503
+// rather than a 504; after it, the body is truncated.
 const UPSTREAM_TIMEOUT_MS = (maxDuration - 5) * 1000
 
 /** Browser headers the worker reads. Cookies, Authorization and Vercel's own stay here. */
@@ -26,23 +27,8 @@ const RESPONSE_HEADERS = [
   'retry-after',
   'x-content-type-options',
   'x-frame-options',
-  'x-threadline-ui',
   'x-worker-booting'
 ] as const
-
-// Codes the UI's failure mapping reads (next-js-demo1 threadline/packages/http/request-failure.ts).
-const MISCONFIGURED = {
-  status: 500,
-  body: { error: 'Rootcauser forwarding is not configured', code: 'proxy-misconfigured' },
-  headers: { 'Cache-Control': 'no-store' }
-}
-const UNAVAILABLE = {
-  status: 503,
-  body: { error: 'The Rootcauser worker is unreachable', code: 'worker-unavailable' },
-  headers: { 'Cache-Control': 'no-store', 'Retry-After': '5' }
-}
-
-type Failure = typeof MISCONFIGURED | typeof UNAVAILABLE
 
 // Node's fetch requires `duplex` for a streamed body; TypeScript's RequestInit predates it.
 type StreamingRequestInit = RequestInit & { duplex: 'half' }
@@ -56,10 +42,23 @@ function pick(from: Headers, names: readonly string[]): Headers {
   return picked
 }
 
-const answer = ({ status, body, headers }: Failure) => Response.json(body, { status, headers })
+/** Aborts on the client's disconnect or at the timeout. TypeScript 5.4 lacks `AbortSignal.any`. */
+function upstreamSignal(client: AbortSignal): AbortSignal {
+  const controller = new AbortController()
+  const abort = () => controller.abort()
+  if (client.aborted) abort()
+  client.addEventListener('abort', abort)
+  AbortSignal.timeout(UPSTREAM_TIMEOUT_MS).addEventListener('abort', abort)
+  return controller.signal
+}
 
 async function forward(request: Request): Promise<Response> {
-  if (!TOKEN) return answer(MISCONFIGURED)
+  if (!TOKEN) {
+    return Response.json(
+      { error: 'Rootcauser forwarding is not configured', code: 'proxy-misconfigured' },
+      { status: 500, headers: { 'Cache-Control': 'no-store' } }
+    )
+  }
 
   const { pathname, search } = new URL(request.url)
   const headers = pick(request.headers, REQUEST_HEADERS)
@@ -70,8 +69,7 @@ async function forward(request: Request): Promise<Response> {
     body: request.body,
     duplex: 'half',
     redirect: 'manual',
-    cache: 'no-store',
-    signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS)
+    signal: upstreamSignal(request.signal)
   }
 
   let upstream: Response
@@ -79,7 +77,11 @@ async function forward(request: Request): Promise<Response> {
     upstream = await fetch(new URL(pathname + search, UPSTREAM_ORIGIN), init)
   } catch (error) {
     console.error('Rootcauser worker unreachable:', error)
-    return answer(UNAVAILABLE)
+    // The UI maps this code: next-js-demo1 threadline/packages/http/request-failure.ts
+    return Response.json(
+      { error: 'The Rootcauser worker is unreachable', code: 'worker-unavailable' },
+      { status: 503, headers: { 'Cache-Control': 'no-store', 'Retry-After': '5' } }
+    )
   }
   return new Response(upstream.body, {
     status: upstream.status,
