@@ -1,4 +1,16 @@
 // Lovable pitch page data: compiled from the PDF report and Replay Hub evidence pages.
+//
+// Recording IDs (for replay embeds — use https://app.replay.io/recording/<id>?point=<time>):
+//   TrackMyInfluencer stale sub: d2d9d48f-74ca-4f8f-b18f-5e83a670d25c (frame @ 212291)
+//   Kbag VAT dialog:             02fdb6ed-4b97-4f91-8a62-ce64e3482838 (frame @ 5285)
+//   MagiCan mobile signin:       aea775d6-f4dc-405d-9510-44ffdb421fb5 (frame @ 57632)
+//   UNTITLED WebGL crash:        f7d2fd81-f057-4437-b4ef-0f082f5f6c28 (frame @ 200274)
+//   PrintPigeon counter:         77004ffa-d118-488f-aa9e-951cb5efa698 (frame @ 54905)
+//   Kbag raw markdown:           d008d91f-11a8-4d15-87c8-1060034b52cd (frame @ 372700)
+//   Endorphin dead-end:          edf0e5dc-ca0a-4c05-9d07-2956517d19fa (frame @ 302770)
+//   Endorphin hydration:         716999ca-a822-4806-806c-5eb5bf5d2bd1 (frame @ 2592)
+//   UNTITLED URL state:          d08f128c-bc4b-4a89-914a-6b1bf361e80b (frame @ 69947)
+//
 import type { BugCardData } from '~/app/openai/components/OpenAIBugCards'
 
 export type LovableApp = {
@@ -16,7 +28,7 @@ export const lovableApps: LovableApp[] = [
     blurb:
       'An influencer marketing dashboard for tracking campaigns, managing influencers and monitoring ROI.',
     live: 'https://trackmyinfluencer.com/',
-    shot: '/lovable/apps/trackmyinfluencer.webp',
+    shot: '', // App is offline — add screenshot when available
     bugs: 11,
     project: 'https://qa.replay.io/p/proj-lovable-trackmyinfluencer-mvv57ao0/overview'
   },
@@ -94,7 +106,7 @@ export const showcaseCards: BugCardData[] = [
     why: 'Deleting the only influencer succeeds, but the Starter plan count stays cached at one. Adding a replacement is immediately rejected with "Subscription Limit Reached" until the page is refreshed. A paying user is blocked by stale state.',
     project: 'TrackMyInfluencer',
     discovered: '2026-10-31',
-    thumbnail: '/lovable/frames/trackmyinfluencer-stale-sub.webp',
+    thumbnail: '/lovable/frames/trackmyinfluencer-stale-sub.jpg',
     finding:
       'The delete succeeds (HTTP 204) and the list refreshes to zero rows, but the plan count remains cached at one. The freed slot cannot be reused without refreshing.',
     actual:
@@ -112,7 +124,7 @@ export const showcaseCards: BugCardData[] = [
     why: 'On first mobile load, the VAT dialog\'s scrim intercepts clicks on the cookie consent dialog. "Allow all" cannot be clicked and the VAT controls are hidden underneath. Every first-time mobile visitor is trapped between two dialogs.',
     project: 'Kbag',
     discovered: '2026-10-31',
-    thumbnail: '/lovable/frames/kbag-vat-dialog.webp',
+    thumbnail: '/lovable/frames/kbag-vat-dialog.jpg',
     finding:
       'The VAT dialog renders with a full-screen scrim above the Cookiebot consent banner. The scrim intercepts pointer events, so "Allow all" is unreachable. The VAT dialog\'s own controls are partially hidden behind the consent UI.',
     actual:
@@ -130,7 +142,7 @@ export const showcaseCards: BugCardData[] = [
     why: 'Below 768 px the sign-in page is replaced by a "For the Best Experience" interstitial. The "Want to explore anyway?" text is plain text with no link or action. Mobile sign-in and registration are completely unreachable.',
     project: 'MagiCan',
     discovered: '2026-10-31',
-    thumbnail: '/lovable/frames/magican-mobile-signin.webp',
+    thumbnail: '/lovable/frames/magican-mobile-signin.jpg',
     finding:
       'At mobile viewport widths, the /auth page renders a "For the Best Experience, Use Desktop" interstitial instead of the sign-in form. The only escape text "Want to explore anyway?" has no click handler or link.',
     actual:
@@ -148,7 +160,7 @@ export const showcaseCards: BugCardData[] = [
     why: 'A WebGL initialization error at the 3D tattoo placement step replaces the entire app with a fallback screen. One graphics failure takes down the whole booking wizard.',
     project: 'UNTITLED',
     discovered: '2026-10-31',
-    thumbnail: '/lovable/frames/untitled-webgl-crash.webp',
+    thumbnail: '/lovable/frames/untitled-webgl-crash.jpg',
     finding:
       'The 3D placement step attempts to initialize a WebGL context. When initialization fails, the error is unhandled and the entire React tree unmounts, leaving only a fallback screen.',
     actual:
@@ -166,7 +178,7 @@ export const showcaseCards: BugCardData[] = [
     why: 'The letter editor\'s character counter stays at "0 characters" while text is typed. The counter never updates. The letter text itself is not lost, but the feedback is broken.',
     project: 'PrintPigeon',
     discovered: '2026-10-31',
-    thumbnail: '/lovable/frames/printpigeon-counter.webp',
+    thumbnail: '/lovable/frames/printpigeon-counter.jpg',
     finding:
       'The character counter in the letter editor remains at "0 characters" regardless of the input length. The counter\'s state is never connected to the editor\'s content.',
     actual:
@@ -184,7 +196,7 @@ export const showcaseCards: BugCardData[] = [
     why: 'Product cards display raw Markdown source ("# **Växtjord A …**") in place of formatted descriptions, across many products. Obvious to any shopper.',
     project: 'Kbag',
     discovered: '2026-10-31',
-    thumbnail: '/lovable/frames/kbag-raw-markdown.webp',
+    thumbnail: '/lovable/frames/kbag-raw-markdown.jpg',
     finding:
       'Product descriptions stored as Markdown are rendered as raw text in the product cards. Headings, bold markers and other Markdown syntax are displayed as-is.',
     actual:
@@ -202,7 +214,7 @@ export const showcaseCards: BugCardData[] = [
     why: 'After completing persona questions and entering a valid name and email, the pass button stays disabled because no future event exists. The page gives no explanation. A dead-end flow.',
     project: 'Endorphin',
     discovered: '2026-10-31',
-    thumbnail: '/lovable/frames/endorphin-dead-end.webp',
+    thumbnail: '/lovable/frames/endorphin-dead-end.jpg',
     finding:
       'The pass purchase CTA requires a future event to be selected, but no future events are available. The button stays disabled with no message explaining why.',
     actual:
@@ -220,7 +232,7 @@ export const showcaseCards: BugCardData[] = [
     why: 'Event-detail pages throw a React hydration mismatch around the date-dependent "PAST" badge. Server and client render differently because the date check produces different results. The page still recovers.',
     project: 'Endorphin',
     discovered: '2026-10-31',
-    thumbnail: '/lovable/frames/endorphin-hydration.webp',
+    thumbnail: '/lovable/frames/endorphin-hydration.jpg',
     finding:
       'The server renders the event card without the "PAST" badge, but the client adds it during hydration because the current date has passed the event date. React logs a hydration mismatch warning.',
     actual:
@@ -238,7 +250,7 @@ export const showcaseCards: BugCardData[] = [
     why: 'Artist workspace views (Today, Calendar, Flash, Custom, Activity) live only in component state. Reload and Back cannot restore the chosen view. A common pattern in generated apps.',
     project: 'UNTITLED',
     discovered: '2026-10-31',
-    thumbnail: '/lovable/frames/untitled-url-state.webp',
+    thumbnail: '/lovable/frames/untitled-url-state.jpg',
     finding:
       'Switching between workspace views changes the displayed content but never updates the URL or browser history. The view selection is stored only in React state.',
     actual:

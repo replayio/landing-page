@@ -195,14 +195,25 @@ export function Story() {
               <p className="border-b border-gray-200 px-5 py-3 text-sm font-semibold text-gray-900">
                 The Replay QA session
               </p>
-              <div className="flex items-center justify-center bg-[#f7f7f8] p-8">
-                {/* Placeholder for replay embed — replace with <Replay> once recording data is provided */}
-                <div className="flex aspect-video w-full max-w-3xl flex-col items-center justify-center rounded-xl border-2 border-dashed border-gray-300 bg-white/80 text-center">
-                  <BugIcon className="mb-3 h-12 w-12 text-gray-300" />
-                  <p className="text-sm font-medium text-gray-500">Replay recording placeholder</p>
-                  <p className="mt-1 text-xs text-gray-400">
-                    The interactive session replay will be embedded here
-                  </p>
+              <div className="bg-[#f7f7f8] p-4">
+                <div className="relative mx-auto w-full max-w-3xl overflow-hidden rounded-xl">
+                  <Image
+                    src="/lovable/frames/trackmyinfluencer-stale-sub.jpg"
+                    alt="TrackMyInfluencer — 'Subscription Limit Reached' toast shown after deleting the only influencer, with the form still filled and the empty list visible behind the rejection modal"
+                    width={1280}
+                    height={720}
+                    className="w-full"
+                  />
+                  <a
+                    href={STALE_SUB_REPORT}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 transition-opacity hover:opacity-100"
+                  >
+                    <span className="rounded-full bg-white/90 px-5 py-2.5 text-sm font-semibold text-gray-900 shadow-lg">
+                      Open in Replay QA ↗
+                    </span>
+                  </a>
                 </div>
               </div>
               <p className="border-t border-gray-200 px-5 py-4 text-sm leading-relaxed text-gray-700">
@@ -282,15 +293,13 @@ export function Story() {
                     Names the cause
                   </span>
                 </figcaption>
-                {/* Placeholder for root cause screenshot — replace with Image once provided */}
-                <div className="flex items-center justify-center bg-[#f7f7f8] p-8">
-                  <div className="flex aspect-[2/1] w-full flex-col items-center justify-center rounded-xl border-2 border-dashed border-gray-300 bg-white/80 text-center">
-                    <p className="text-sm font-medium text-gray-500">Root cause screenshot placeholder</p>
-                    <p className="mt-1 text-xs text-gray-400">
-                      The Replay QA root cause report will be shown here
-                    </p>
-                  </div>
-                </div>
+                <Image
+                  src="/lovable/deck/trackmyinfluencer-root-cause.png"
+                  alt="Replay QA root cause report showing the stale TanStack Query cache key, the cached count value, and the delete handler that never invalidated it"
+                  width={2048}
+                  height={1024}
+                  className="w-full"
+                />
                 <p className="border-t border-gray-200 px-5 py-4 text-sm leading-relaxed text-gray-700">
                   The delete handler calls the remove mutation but never invalidates the
                   influencer-count query. The submit guard reads the stale cached count and
