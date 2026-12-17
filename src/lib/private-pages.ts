@@ -10,7 +10,8 @@ export const PRIVATE_PAGES = {
   cloudflare: { company: 'Cloudflare', env: 'CLOUDFLARE_PAGE_PASSWORD' },
   netlify: { company: 'Netlify', env: 'NETLIFY_PAGE_PASSWORD' },
   vercel: { company: 'Vercel', env: 'VERCEL_PAGE_PASSWORD' },
-  replit: { company: 'Replit', env: 'REPLIT_PAGE_PASSWORD' }
+  replit: { company: 'Replit', env: 'REPLIT_PAGE_PASSWORD' },
+  lovable: { company: 'Lovable', env: 'LOVABLE_PAGE_PASSWORD' }
 } as const
 
 export type PrivatePageSlug = keyof typeof PRIVATE_PAGES
