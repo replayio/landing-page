@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { ArrowUpRight, Globe, Plug, Bug as BugIcon } from 'lucide-react'
+import { ArrowUpRight, Globe, Plug, Smartphone, Bug as BugIcon } from 'lucide-react'
 import { Container } from '~/components/Container'
 import Hyperspace from '~/app/components/hero/hyperspace'
 import { Reveal } from '~/app/openai/components/Reveal'
@@ -244,11 +244,11 @@ export function Story() {
             <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
               <div>
                 <Eyebrow>The observability wall</Eyebrow>
-                <H2>Which code caused the stale cache? Most tools can&rsquo;t see past this point.</H2>
+                <H2>Which code caused the stale cache? Lovable&rsquo;s testing can&rsquo;t see past this point.</H2>
                 <p className="mt-5 leading-relaxed text-gray-700">
-                  A screenshot shows the error modal. It does not say why the count is wrong, or
-                  which code the builder should change. Logs, metrics and network traces all stop
-                  at the edge of the program.
+                  Lovable&rsquo;s browser testing captures the screenshot and the console log. It
+                  sees that the modal appeared. But it cannot say why the count is wrong, which
+                  cache key is stale, or which handler the builder should change.
                 </p>
                 <p className="mt-4 leading-relaxed text-gray-700">
                   Replay records what happened inside the app: every statement, every React state
@@ -262,8 +262,9 @@ export function Story() {
                 </figcaption>
                 <ObservabilityWall />
                 <p className="mt-5 text-sm leading-relaxed text-gray-600">
-                  Left of the wall is what a typical QA tool gets. Right of it is what Lovable
-                  needs to fix the bug in the generated code. Replay records the right side.
+                  Left of the wall is what Lovable&rsquo;s testing already captures. Right of
+                  it is what the builder needs to fix the generated code. Replay records the
+                  right side.
                 </p>
               </figure>
             </div>
@@ -413,32 +414,34 @@ export function Story() {
               Lovable integration
             </p>
             <h2 className="mt-4 max-w-3xl text-balance text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl">
-              Build a QA step into the Lovable builder.
+              Add runtime depth to the testing Lovable already does.
             </h2>
             <p className="mt-6 max-w-2xl text-pretty leading-relaxed text-gray-300">
-              Replay QA can run automatically every time the builder generates or updates an app.
-              Bugs are caught before the creator sees them &mdash; not after they ship.
+              Lovable already runs browser tests, captures screenshots and reads console logs.
+              Replay adds the layer underneath: a recording of every statement, every state
+              change, every dependency. The builder gets root causes it can act on, not symptoms
+              it has to guess at.
             </p>
             <div className="mt-12 grid gap-6 lg:grid-cols-2">
               {[
                 {
                   icon: Globe,
-                  title: 'QA at build time',
+                  title: 'Deeper than screenshots and logs',
                   items: [
-                    'Run Replay QA on every generated or updated app',
-                    'Catch functional bugs before the creator deploys',
-                    'Surface performance patterns the builder can optimize',
-                    'Catch image and bundle issues at generation time'
+                    'Lovable\u2019s browser testing captures the surface; Replay records the runtime',
+                    'Every React state update, cache read and handler execution is captured',
+                    'Performance issues like unresized images and missing code splitting are measured, not guessed',
+                    'Runs alongside Lovable\u2019s existing Vitest and edge function tests'
                   ]
                 },
                 {
                   icon: Plug,
-                  title: 'Root causes for the builder',
+                  title: 'Root causes the builder can act on',
                   items: [
-                    'Every finding includes the source that caused it',
-                    'The builder can fix bugs automatically, not just report them',
-                    'Eliminate repeated patterns like missing code splitting',
-                    'Improve the builder with each discovered pattern'
+                    'Every finding names the source: the query key, the handler, the import path',
+                    'The builder can fix bugs automatically instead of guessing from a screenshot',
+                    'Cross-app patterns become builder-level improvements, not per-app patches',
+                    'Each discovered pattern makes future generated apps better'
                   ]
                 }
               ].map(({ icon: Icon, title, items }) => (
@@ -465,6 +468,60 @@ export function Story() {
                   </ul>
                 </div>
               ))}
+            </div>
+          </Reveal>
+        </Container>
+      </section>
+
+      {/* React Native */}
+      <section id="react-native" className="scroll-mt-24 border-t border-gray-100 bg-[#FCFCFC]">
+        <Container className="py-20 lg:py-24">
+          <Reveal>
+            <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-16">
+              <div>
+                <Eyebrow>Coming soon</Eyebrow>
+                <H2>React Native debugging, same depth.</H2>
+                <p className="mt-5 leading-relaxed text-gray-700">
+                  Lovable already tests mobile apps in iPhone and Android simulators. Replay is
+                  bringing the same runtime recording to React Native &mdash; currently in
+                  pre-release beta.
+                </p>
+                <p className="mt-4 leading-relaxed text-gray-700">
+                  The same observability that traces a stale cache on the web will trace a
+                  navigation bug in a React Native app. When Lovable&rsquo;s mobile testing meets
+                  Replay&rsquo;s runtime recording, every generated app gets the same depth of
+                  analysis regardless of platform.
+                </p>
+              </div>
+              <div className="rounded-2xl border border-gray-200 bg-white p-6 sm:p-8">
+                <div className="flex items-center gap-4">
+                  <span className="flex h-12 w-12 flex-none items-center justify-center rounded-xl bg-accent/10 text-accent">
+                    <Smartphone className="h-6 w-6" aria-hidden />
+                  </span>
+                  <div>
+                    <h3 className="text-lg font-bold text-gray-900">React Native recording</h3>
+                    <p className="text-sm text-gray-500">Pre-release beta</p>
+                  </div>
+                </div>
+                <ul className="mt-6 space-y-3 text-sm leading-relaxed text-gray-700">
+                  <li className="flex items-start gap-2.5">
+                    <span className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-accent" aria-hidden />
+                    Record the full React Native runtime, not just screenshots
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <span className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-accent" aria-hidden />
+                    Trace state, navigation and bridge calls across JS and native
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <span className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-accent" aria-hidden />
+                    Same root-cause reports, same builder-ready evidence
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <span className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-accent" aria-hidden />
+                    Works with Lovable&rsquo;s existing mobile simulator testing
+                  </li>
+                </ul>
+              </div>
             </div>
           </Reveal>
         </Container>

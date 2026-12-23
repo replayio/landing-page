@@ -62,32 +62,33 @@ export function LovableFramework() {
             <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
               <div>
                 <Eyebrow>The premise</Eyebrow>
-                <H2>AI builders need runtime observability.</H2>
+                <H2>Lovable already tests. Replay sees deeper.</H2>
                 <p className="mt-5 leading-relaxed text-gray-700">
-                  Lovable generates working apps in seconds. But the builder cannot see what the
-                  generated code does at runtime: whether a handler fires, a cache goes stale, or
-                  an image is 100× larger than its display slot. Those bugs ship unless something
-                  catches them.
+                  Lovable already runs browser tests, writes frontend tests with Vitest, and
+                  verifies edge functions. It captures screenshots, console logs and network
+                  requests. That is real testing &mdash; and it is the right foundation.
                 </p>
                 <p className="mt-4 leading-relaxed text-gray-700">
-                  Our mission is to rid the world of buggy web apps: broken features, glitches,
-                  poor performance, confusing UX. That is possible today with three things
-                  together: an AI builder, the right QA harness, and perfect observability.
+                  But those signals stop at the surface. A screenshot shows the error modal; it
+                  does not say which cache went stale. A console log shows a warning; it does not
+                  trace the React state update that caused it. Replay records what happened
+                  inside the runtime: every statement, every state change, every dependency.
+                  That is the layer Lovable&rsquo;s testing is missing.
                 </p>
               </div>
               <div className="grid gap-4">
                 <div className="rounded-2xl border border-gray-200 bg-[#f7f7f8] p-6">
                   <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">
-                    With better observability, the builder
+                    What runtime observability adds to Lovable&rsquo;s testing
                   </p>
                   <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
                     {[
-                      'Sees problems in generated code',
-                      'Stops guessing at runtime behavior',
-                      'Catches bugs before the creator does',
-                      'Ships higher-quality apps by default',
-                      'Provides evidence for each fix',
-                      'Eliminates repeated patterns'
+                      'Traces bugs to the source, not the symptom',
+                      'Sees inside React state and cache behavior',
+                      'Catches what screenshots and logs miss',
+                      'Names the root cause, not just the failure',
+                      'Gives the builder evidence it can act on',
+                      'Turns cross-app patterns into builder fixes'
                     ].map((item) => (
                       <li key={item} className="flex items-start gap-2.5 text-sm text-gray-800">
                         <Check className="mt-1 h-4 w-4 flex-none text-green-600" aria-hidden />
@@ -98,9 +99,9 @@ export function LovableFramework() {
                 </div>
                 <ol className="grid gap-3 sm:grid-cols-3">
                   {[
-                    ['The AI builder', 'Lovable generates the app.'],
-                    ['The right harness', 'A loop that tests, reports and verifies.'],
-                    ['Perfect observability', 'A recording of everything the app did.']
+                    ['What Lovable has', 'Browser testing, frontend tests, console and network capture.'],
+                    ['What Replay adds', 'A recording of every statement, state change and dependency.'],
+                    ['What that unlocks', 'Root causes the builder can act on, not symptoms it has to guess at.']
                   ].map(([title, body], i) => (
                     <li key={title} className="rounded-xl border border-gray-200 bg-white p-4">
                       <span className="font-mono text-xs font-semibold text-accent">0{i + 1}</span>

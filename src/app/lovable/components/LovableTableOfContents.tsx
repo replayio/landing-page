@@ -16,6 +16,7 @@ const ITEMS: Array<{ id: string; label: string; group?: boolean }> = [
   { id: 'more-findings', label: 'Functional bugs' },
   { id: 'perf-findings', label: 'Performance patterns' },
   { id: 'integration', label: 'Lovable integration', group: true },
+  { id: 'react-native', label: 'React Native' },
   { id: 'capabilities', label: 'What Lovable gets' }
 ]
 
