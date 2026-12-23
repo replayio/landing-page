@@ -17,8 +17,8 @@ import {
   type LovableApp
 } from '../showcase'
 
-const STALE_SUB_REPORT =
-  'https://qa.replay.io/p/proj-lovable-trackmyinfluencer-mvv57ao0/bugs/bug-mvve64wo-n921'
+const TRACKMYINFLUENCER_PROJECT =
+  'https://qa.replay.io/p/proj-lovable-trackmyinfluencer-mvv57ao0/overview'
 
 const Eyebrow = ({ children }: { children: React.ReactNode }) => (
   <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">{children}</p>
@@ -205,7 +205,7 @@ export function Story() {
                     className="w-full"
                   />
                   <a
-                    href={STALE_SUB_REPORT}
+                    href={TRACKMYINFLUENCER_PROJECT}
                     target="_blank"
                     rel="noreferrer"
                     className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 transition-opacity hover:opacity-100"
@@ -223,12 +223,12 @@ export function Story() {
               </p>
               <p className="border-t border-gray-200 px-5 py-4 text-sm">
                 <a
-                  href={STALE_SUB_REPORT}
+                  href={TRACKMYINFLUENCER_PROJECT}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-1 font-medium text-accent hover:opacity-80"
                 >
-                  View the full Replay QA bug report
+                  View TrackMyInfluencer in Replay QA
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
               </p>
@@ -308,12 +308,12 @@ export function Story() {
                 </p>
                 <p className="border-t border-gray-200 px-5 py-4 text-sm">
                   <a
-                    href={STALE_SUB_REPORT}
+                    href={TRACKMYINFLUENCER_PROJECT}
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-1 font-medium text-accent hover:opacity-80"
                   >
-                    View the bug report in the Replay QA project
+                    View the project in Replay QA
                     <ArrowUpRight className="h-4 w-4" />
                   </a>
                 </p>
